@@ -1,5 +1,6 @@
 ---
 import GoogleAds from "@/components/GoogleAds.astro";
+import SuggestionLink from "@/components/SuggestionLink.astro";
 import "@fontsource/inter";
 import "@fontsource/inter/500.css";
 import "@fontsource/inter/600.css";
@@ -126,6 +127,7 @@ import { getBlogAlternates } from "@/data/blogTranslations";
     <main aria-label="Main content">
       <slot />
     </main>
+    <SuggestionLink lang={lang} />
     <style is:global>
       html {
         font-family: Inter;
