@@ -17,9 +17,19 @@
                 Aún no hay mensajes. ¡Empieza la conversación!
             </div>
             
-            <div 
-                v-for="(msg, index) in messages" 
-                :key="index" 
+            <template v-for="(msg, index) in messages" :key="index">
+            <div
+                v-if="isNewDay(index)"
+                class="flex items-center gap-3 py-1 text-xs text-secondaryText"
+                role="separator"
+            >
+                <div class="flex-1 h-px bg-mainBorder"></div>
+                <span class="bg-bgDark3 px-3 py-1 rounded-full border border-mainBorderDarker font-medium">
+                    {{ formatDateHeader(msg.timestamp) }}
+                </span>
+                <div class="flex-1 h-px bg-mainBorder"></div>
+            </div>
+            <div
                 class="flex flex-col max-w-[85%] space-y-1"
                 :class="msg.user === currentUser ? 'ml-auto items-end' : 'mr-auto items-start'"
             >
@@ -52,6 +62,7 @@
                 </template>
                 </div>
             </div>
+            </template>
             </div>
 
             <form @submit.prevent="sendMessage" class="p-4 bg-bgDark2 border-t border-mainBorder flex items-center space-x-3">
@@ -181,6 +192,30 @@ const formatTime = (unixSecs) => {
   if (!unixSecs) return '';
   const date = new Date(unixSecs * 1000);
   return date.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+};
+
+// Local calendar day of a unix timestamp, used to group messages by date
+const dayKey = (unixSecs) => new Date(unixSecs * 1000).toDateString();
+
+// Show a date divider before the first message and whenever the day changes
+const isNewDay = (index) =>
+  index === 0 ||
+  dayKey(messages.value[index].timestamp) !== dayKey(messages.value[index - 1].timestamp);
+
+const formatDateHeader = (unixSecs) => {
+  const date = new Date(unixSecs * 1000);
+  const today = new Date();
+  const yesterday = new Date();
+  yesterday.setDate(today.getDate() - 1);
+
+  if (date.toDateString() === today.toDateString()) return 'Today';
+  if (date.toDateString() === yesterday.toDateString()) return 'Yesterday';
+  return date.toLocaleDateString([], {
+    weekday: 'short',
+    day: 'numeric',
+    month: 'short',
+    year: date.getFullYear() === today.getFullYear() ? undefined : 'numeric',
+  });
 };
 
 // Parse and linkify URLs in message text
