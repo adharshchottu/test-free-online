@@ -16,6 +16,7 @@ export const blogTranslations: Record<string, string> = {
   "how-to-read-cron-expressions-online": "comment-lire-expressions-cron-en-ligne",
   "how-to-generate-uuid-and-hash-online": "comment-generer-uuid-et-hash-en-ligne",
   "how-to-convert-unix-timestamp-online": "comment-convertir-timestamp-unix-en-ligne",
+  "how-to-edit-mp3-tags-online": "comment-modifier-tags-mp3-en-ligne",
 };
 
 export const getBlogAlternates = (pathname: string) => {

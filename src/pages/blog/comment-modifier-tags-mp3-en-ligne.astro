@@ -1,0 +1,207 @@
+---
+import { Image } from "astro:assets";
+import { Navbar } from "../../components/Navbar";
+import { ScrollUpButton } from "../../components/ScrollUpButton";
+import Layout from "../../layouts/Layout.astro";
+import Footer from "@/components/Footer.vue";
+import mp3TagEditorBannerImage from "../../assets/images/blog/mp3-tag-editor.png";
+---
+
+<Layout
+  title="Comment modifier les tags et la pochette d'un MP3 en ligne"
+  ogImage="blog/mp3-tag-editor.png"
+  description="Découvrez ce que sont les tags MP3 et comment modifier le titre, l'artiste, l'album, les paroles et la pochette d'un morceau en ligne, sans envoi de fichier, sans logiciel et sans perte de qualité."
+  lang="fr"
+  keywords="modifier tags mp3 en ligne, éditeur tag id3, éditeur métadonnées mp3, changer pochette mp3, ajouter pochette album mp3, modifier titre et artiste mp3, ajouter paroles mp3, id3v2"
+  author="Typinks Tools"
+  publishedDate="2027-01-01"
+  modifiedDate="2027-01-01"
+  articleSchema={true}
+>
+  <Navbar client:load />
+  <div class="flex justify-center bg-bgDark2 relative pt-2">
+    <div class="px-2 sm:px-4">
+      <article
+        class="p-8 text-center rounded-3xl w-full lg:w-[1200px] 2xl:w-[1400px] mb-24 mt-16 sm:mt-24"
+      >
+        <header class="mb-12">
+          <div class="text-sm text-secondaryText my-4">1er janvier 2027</div>
+          <h1
+            class="text-6xl lg:text-7xl xl:text-8xl font-bold tracking-tight leading-none mb-6 bg-gradient-to-r from-white via-purple-200 to-pink-400 bg-clip-text text-transparent"
+          >
+            Éditeur de Tags MP3
+          </h1>
+          <h2 class="text-2xl text-gray-300">
+            Corrigez les titres, les artistes et les pochettes sans envoyer votre musique
+          </h2>
+        </header>
+
+        <Image
+          src={mp3TagEditorBannerImage}
+          alt="Éditeur de tags MP3 - modifier le titre, l'artiste, l'album et la pochette d'un MP3 en ligne"
+          class="rounded-xl mb-8 md:w-2/4 mx-auto mt-8"
+        />
+
+        <section
+          class="text-secondaryText !leading-8 sm:!leading-10 sm:text-xl text-left sm:text-justify mx-auto w-full md:w-10/12 lg:w-2/3 mt-16"
+        >
+          <a
+            href="https://tools.typinks.com/mp3-tag-editor/"
+            target="_blank"
+            class="text-pink-400 font-bold">L'Éditeur de Tags MP3</a
+          > modifie les informations enregistrées dans un fichier MP3 : titre,
+          artiste, album, paroles, pochette et plus encore. Il est utile quand
+          un morceau s'affiche comme « Artiste inconnu », porte la mauvaise
+          pochette ou se retrouve dans le mauvais album. Tout se passe dans
+          votre navigateur : il n'y a rien à installer et votre musique n'est
+          jamais envoyée en ligne.
+
+          <h2 class="text-white text-2xl my-4">Que sont les tags MP3 ?</h2>
+          <p>
+            Un fichier MP3 ne contient pas que du son. Il peut aussi renfermer
+            un petit bloc de textes et d'images appelé tag ID3. Les lecteurs de
+            musique s'en servent pour afficher le titre et la pochette, et pour
+            regrouper les morceaux par artiste et par album.
+          </p>
+          <p>
+            Le nom du fichier et les tags sont indépendants. Renommer un fichier
+            en <code>Ma Chanson.mp3</code> ne change pas le titre affiché par la
+            plupart des lecteurs. Pour cela, il faut modifier les tags.
+          </p>
+
+          <h2 class="text-white text-2xl my-4">Ce que vous pouvez modifier</h2>
+          <ul class="list-disc list-inside space-y-2 my-4">
+            <li>
+              <strong>Informations du morceau :</strong> Titre, artiste, album,
+              artiste de l'album, compositeur, genre et année
+            </li>
+            <li>
+              <strong>Position :</strong> Numéro de piste et de disque, avec un
+              total facultatif comme <code>3/12</code>
+            </li>
+            <li>
+              <strong>Textes :</strong> Commentaires et paroles complètes
+            </li>
+            <li>
+              <strong>Pochette :</strong> N'importe quelle image JPEG ou PNG
+            </li>
+          </ul>
+
+          <h2 class="text-white text-2xl my-4">Comment modifier les tags d'un MP3</h2>
+
+          <h4 class="text-white text-xl my-3">Étape 1 : Ouvrez votre MP3</h4>
+          <p>
+            Déposez un fichier sur la page, ou cliquez sur le cadre pour en
+            choisir un. Le formulaire se remplit avec les tags déjà présents.
+          </p>
+
+          <h4 class="text-white text-xl my-3">Étape 2 : Modifiez les informations</h4>
+          <p>
+            Modifiez un champ, ou videz-le pour supprimer le tag correspondant.
+            Les champs auxquels vous ne touchez pas restent tels quels. « Undo
+            changes » rétablit les valeurs d'origine.
+          </p>
+
+          <h4 class="text-white text-xl my-3">Étape 3 : Choisissez la pochette</h4>
+          <p>
+            Cliquez sur « Choose image » pour ajouter ou remplacer la pochette,
+            ou sur « Remove » pour la supprimer. Une image carrée donne le
+            meilleur résultat dans la plupart des lecteurs.
+          </p>
+
+          <h4 class="text-white text-xl my-3">Étape 4 : Téléchargez</h4>
+          <p>
+            Cliquez sur « Download MP3 » pour enregistrer la copie modifiée.
+            Elle porte le titre du morceau, et votre fichier d'origine n'est pas
+            modifié.
+          </p>
+
+          <h2 class="text-white text-2xl my-4">Modifier les tags réduit-il la qualité du son ?</h2>
+          <p>
+            Non. Les tags sont enregistrés à part du son. L'éditeur écrit un
+            nouveau tag et copie l'audio tel quel, sans le convertir : le
+            morceau sonne exactement de la même façon.
+          </p>
+
+          <h2 class="text-white text-2xl my-4">Conseils pour une bibliothèque bien rangée</h2>
+          <ul class="list-disc list-inside space-y-2 my-4">
+            <li>
+              <strong>Gardez les albums groupés :</strong> Utilisez le même nom
+              d'album et le même artiste d'album sur chaque piste, surtout pour
+              les compilations
+            </li>
+            <li>
+              <strong>Indiquez les invités dans le champ artiste :</strong>
+              Écrivez « Chanteur feat. Invité » comme artiste, et seulement «
+              Chanteur » comme artiste de l'album
+            </li>
+            <li>
+              <strong>Numérotez les pistes :</strong> Sans numéro, de nombreux
+              lecteurs trient l'album par ordre alphabétique
+            </li>
+            <li>
+              <strong>Préférez des pochettes légères :</strong> L'image est
+              enregistrée dans chaque morceau, donc une très grande image
+              alourdit chaque fichier
+            </li>
+          </ul>
+
+          <h2 class="text-white text-2xl my-4">Pourquoi mon lecteur affiche-t-il encore les anciens tags ?</h2>
+          <p>
+            De nombreux lecteurs gardent en mémoire les tags lus la première
+            fois. Retirez le morceau de la bibliothèque du lecteur et ajoutez la
+            nouvelle copie, ou relancez une analyse de la bibliothèque.
+          </p>
+
+          <h2 class="text-white text-2xl my-4">Bon à savoir</h2>
+          <ul class="list-disc list-inside space-y-2 my-4">
+            <li>
+              L'éditeur ne prend en charge que les fichiers MP3. Les fichiers
+              M4A, FLAC, OGG et WAV enregistrent leurs tags autrement
+            </li>
+            <li>
+              Il traite un fichier à la fois
+            </li>
+            <li>
+              Les tags qu'il n'affiche pas, comme les notes ou les données de
+              normalisation du volume, sont conservés autant que possible. Si un
+              élément ne peut pas l'être, la page vous prévient
+            </li>
+          </ul>
+
+          <h2 class="text-white text-2xl my-4">Confidentialité</h2>
+          <p>
+            Votre navigateur lit et enregistre le fichier sur votre propre
+            appareil. Ni le morceau ni ses tags ne sont envoyés à un serveur.
+          </p>
+
+          <h2 class="text-white text-2xl my-4">Conclusion</h2>
+          <p>
+            Quelques tags corrects rendent une bibliothèque musicale bien plus
+            agréable à parcourir. Corrigez les vôtres sur{" "}
+            <a
+              href="https://tools.typinks.com/mp3-tag-editor/"
+              target="_blank"
+              class="text-pink-400 font-bold"
+              >tools.typinks.com/mp3-tag-editor</a
+            >.
+          </p>
+
+          <div class="mt-12 p-6 bg-bgDark3 rounded-xl border border-gray-700">
+            <h4 class="text-white text-xl mb-4">Un morceau mal étiqueté ?</h4>
+            <p class="mb-4">Corrigez ses tags et sa pochette dans votre navigateur, sans rien envoyer.</p>
+            <a
+              href="https://tools.typinks.com/mp3-tag-editor/"
+              target="_blank"
+              class="inline-block px-6 py-3 bg-gradient-to-r from-purple-500 to-pink-500 text-white font-semibold rounded-lg hover:from-purple-600 hover:to-pink-600 transition-all"
+            >
+              Lancer l'éditeur de tags MP3
+            </a>
+          </div>
+        </section>
+      </article>
+    </div>
+  </div>
+  <ScrollUpButton client:load />
+  <Footer client:only="vue" />
+</Layout>

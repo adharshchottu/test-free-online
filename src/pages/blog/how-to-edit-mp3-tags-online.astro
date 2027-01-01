@@ -1,0 +1,201 @@
+---
+import { Image } from "astro:assets";
+import { Navbar } from "../../components/Navbar";
+import { ScrollUpButton } from "../../components/ScrollUpButton";
+import Layout from "../../layouts/Layout.astro";
+import Footer from "@/components/Footer.vue";
+import mp3TagEditorBannerImage from "../../assets/images/blog/mp3-tag-editor.png";
+---
+
+<Layout
+  title="How to Edit MP3 Tags and Cover Art Online"
+  ogImage="blog/mp3-tag-editor.png"
+  description="Learn what MP3 tags are and how to change the title, artist, album, lyrics and cover art of a song online, with no upload, no software to install and no loss of sound quality."
+  keywords="edit mp3 tags online, id3 tag editor, mp3 metadata editor, change mp3 cover art, add album art to mp3, change mp3 title and artist, add lyrics to mp3, id3v2"
+  author="Typinks Tools"
+  publishedDate="2027-01-01"
+  modifiedDate="2027-01-01"
+  articleSchema={true}
+>
+  <Navbar client:load />
+  <div class="flex justify-center bg-bgDark2 relative pt-2">
+    <div class="px-2 sm:px-4">
+      <article
+        class="p-8 text-center rounded-3xl w-full lg:w-[1200px] 2xl:w-[1400px] mb-24 mt-16 sm:mt-24"
+      >
+        <header class="mb-12">
+          <div class="text-sm text-secondaryText my-4">1 January 2027</div>
+          <h1
+            class="text-6xl lg:text-7xl xl:text-8xl font-bold tracking-tight leading-none mb-6 bg-gradient-to-r from-white via-purple-200 to-pink-400 bg-clip-text text-transparent"
+          >
+            MP3 Tag Editor
+          </h1>
+          <h2 class="text-2xl text-gray-300">
+            Fix song titles, artists and cover art without uploading your music
+          </h2>
+        </header>
+
+        <Image
+          src={mp3TagEditorBannerImage}
+          alt="MP3 Tag Editor - change the title, artist, album and cover art of an MP3 online"
+          class="rounded-xl mb-8 md:w-2/4 mx-auto mt-8"
+        />
+
+        <section
+          class="text-secondaryText !leading-8 sm:!leading-10 sm:text-xl text-left sm:text-justify mx-auto w-full md:w-10/12 lg:w-2/3 mt-16"
+        >
+          <a
+            href="https://tools.typinks.com/mp3-tag-editor/"
+            target="_blank"
+            class="text-pink-400 font-bold">The MP3 Tag Editor</a
+          > changes the information stored inside an MP3 file: its title, artist,
+          album, lyrics, cover art and more. It is useful when a song shows up
+          as "Unknown Artist", has the wrong cover, or sits in the wrong album.
+          Everything happens in your browser, so there is nothing to install and
+          your music is never uploaded.
+
+          <h2 class="text-white text-2xl my-4">What Are MP3 Tags?</h2>
+          <p>
+            An MP3 file holds more than sound. It can also carry a small block
+            of text and pictures called an ID3 tag. Music players read this tag
+            to show the song title and cover, and to group songs by artist and
+            album.
+          </p>
+          <p>
+            The file name and the tags are separate. Renaming a file to <code>My
+            Song.mp3</code> doesn't change the title most players show. For
+            that, you need to edit the tags.
+          </p>
+
+          <h2 class="text-white text-2xl my-4">What You Can Edit</h2>
+          <ul class="list-disc list-inside space-y-2 my-4">
+            <li>
+              <strong>Song details:</strong> Title, artist, album, album artist,
+              composer, genre and year
+            </li>
+            <li>
+              <strong>Position:</strong> Track and disc number, with an optional
+              total such as <code>3/12</code>
+            </li>
+            <li>
+              <strong>Text:</strong> Comments and full lyrics
+            </li>
+            <li>
+              <strong>Cover art:</strong> Any JPEG or PNG image
+            </li>
+          </ul>
+
+          <h2 class="text-white text-2xl my-4">How to Edit MP3 Tags</h2>
+
+          <h4 class="text-white text-xl my-3">Step 1: Open Your MP3</h4>
+          <p>
+            Drop a file onto the page, or click the box to choose one. The form
+            fills in with the tags the file already has.
+          </p>
+
+          <h4 class="text-white text-xl my-3">Step 2: Change the Details</h4>
+          <p>
+            Edit any field, or clear it to delete that tag. Fields you don't
+            touch stay exactly as they were. "Undo changes" brings back the
+            original values.
+          </p>
+
+          <h4 class="text-white text-xl my-3">Step 3: Set the Cover Art</h4>
+          <p>
+            Click "Choose image" to add or replace the cover, or "Remove" to
+            delete it. A square image looks best in most players.
+          </p>
+
+          <h4 class="text-white text-xl my-3">Step 4: Download</h4>
+          <p>
+            Click "Download MP3" to save the updated copy. It is named after the
+            song title, and your original file isn't changed.
+          </p>
+
+          <h2 class="text-white text-2xl my-4">Does Editing Tags Reduce Sound Quality?</h2>
+          <p>
+            No. The tags are stored separately from the audio. The editor writes
+            a new tag and copies the audio as it is, without converting it, so
+            the song sounds exactly the same.
+          </p>
+
+          <h2 class="text-white text-2xl my-4">Tips for a Tidy Music Library</h2>
+          <ul class="list-disc list-inside space-y-2 my-4">
+            <li>
+              <strong>Keep albums together:</strong> Use the same album name and
+              album artist on every track, especially on compilations with many
+              artists
+            </li>
+            <li>
+              <strong>Put guests in the artist field:</strong> Write "Singer
+              feat. Guest" as the artist, and only "Singer" as the album artist
+            </li>
+            <li>
+              <strong>Number your tracks:</strong> Without track numbers, many
+              players sort an album alphabetically
+            </li>
+            <li>
+              <strong>Keep covers small:</strong> The image is stored inside
+              every song, so a very large one makes each file bigger
+            </li>
+          </ul>
+
+          <h2 class="text-white text-2xl my-4">Why Does My Player Still Show the Old Tags?</h2>
+          <p>
+            Many players remember the tags from the first time they saw a file.
+            Remove the song from the player's library and add the new copy, or
+            rescan the library.
+          </p>
+
+          <h2 class="text-white text-2xl my-4">Good to Know</h2>
+          <ul class="list-disc list-inside space-y-2 my-4">
+            <li>
+              The editor works with MP3 files only. M4A, FLAC, OGG and WAV files
+              store their tags differently
+            </li>
+            <li>
+              It edits one file at a time
+            </li>
+            <li>
+              Tags it doesn't show, such as ratings and volume levelling data,
+              are kept wherever possible. If something can't be kept, the page
+              tells you
+            </li>
+          </ul>
+
+          <h2 class="text-white text-2xl my-4">Privacy</h2>
+          <p>
+            Your browser reads and saves the file on your own device. Neither
+            the song nor its tags are sent to a server.
+          </p>
+
+          <h2 class="text-white text-2xl my-4">Conclusion</h2>
+          <p>
+            A few correct tags make a music library much easier to browse. Fix
+            yours at{" "}
+            <a
+              href="https://tools.typinks.com/mp3-tag-editor/"
+              target="_blank"
+              class="text-pink-400 font-bold"
+              >tools.typinks.com/mp3-tag-editor</a
+            >.
+          </p>
+
+          <div class="mt-12 p-6 bg-bgDark3 rounded-xl border border-gray-700">
+            <h4 class="text-white text-xl mb-4">Got a Song With the Wrong Details?</h4>
+            <p class="mb-4">Correct its tags and cover art in your browser, with no upload.</p>
+            <a
+              href="https://tools.typinks.com/mp3-tag-editor/"
+              target="_blank"
+              class="inline-block px-6 py-3 bg-gradient-to-r from-purple-500 to-pink-500 text-white font-semibold rounded-lg hover:from-purple-600 hover:to-pink-600 transition-all"
+            >
+              Launch MP3 Tag Editor
+            </a>
+          </div>
+        </section>
+      </article>
+    </div>
+  </div>
+  <ScrollUpButton client:load />
+  <Footer client:only="vue" />
+</Layout>

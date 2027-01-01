@@ -48,12 +48,27 @@ import regexTester from "../assets/images/thumbnail/regex-tester.png";
 import cronExplainer from "../assets/images/thumbnail/cron-explainer.png";
 import uuidHashGenerator from "../assets/images/thumbnail/uuid-hash-generator.png";
 import timestampConverter from "../assets/images/thumbnail/timestamp-converter.png";
+import mp3TagEditor from "../assets/images/thumbnail/mp3-tag-editor.png";
 
 export default {
     name: "Blog",
     data() {
         return {
             blogData: [
+                {
+                    title: "How to Edit MP3 Tags and Cover Art Online",
+                    subtitle:
+                        "What ID3 tags are, and how to change a song's title, artist, album, lyrics and cover without uploading it.",
+                    image: mp3TagEditor,
+                    link: 'how-to-edit-mp3-tags-online'
+                },
+                {
+                    title: "Comment modifier les tags et la pochette d'un MP3 en ligne",
+                    subtitle:
+                        "Ce que sont les tags ID3, et comment changer le titre, l'artiste, l'album, les paroles et la pochette sans envoyer le fichier.",
+                    image: mp3TagEditor,
+                    link: 'comment-modifier-tags-mp3-en-ligne'
+                },
                 {
                     title: "How to Convert a Unix Timestamp to a Date",
                     subtitle:
