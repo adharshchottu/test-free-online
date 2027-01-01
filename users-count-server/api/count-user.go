@@ -83,6 +83,9 @@ var allowedURLs = []string{
 	"https://tools.typinks.com/blog/how-to-convert-unix-timestamp-online",
 	"https://tools.typinks.com/blog/comment-convertir-timestamp-unix-en-ligne",
 	"https://tools.typinks.com/suggestions",
+	"https://tools.typinks.com/mp3-tag-editor",
+	"https://tools.typinks.com/blog/how-to-edit-mp3-tags-online",
+	"https://tools.typinks.com/blog/comment-modifier-tags-mp3-en-ligne",
 }
 
 var allowedUsers = []string{
