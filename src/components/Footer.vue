@@ -50,10 +50,11 @@ import { tools } from "../data/tools";
 import { ref, onMounted, onUnmounted } from "vue";
 
 // Footer section order; any category not listed here is appended after these.
-const CATEGORY_ORDER = ["Developer", "Design", "Productivity", "Calculators", "Games", "Community"];
+const CATEGORY_ORDER = ["Developer", "Design", "Audio", "Productivity", "Calculators", "Games", "Community"];
 const CATEGORY_TITLES = {
     Developer: "Developer Tools",
     Design: "Design",
+    Audio: "Audio",
     Productivity: "Productivity",
     Calculators: "Calculators",
     Games: "Games",

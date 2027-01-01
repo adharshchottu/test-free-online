@@ -56,6 +56,11 @@ Generate UUIDs and MD5/SHA hashes of text or files. [Try it online](https://tool
 
 **Features:** UUID v4 and v7 in bulk, uppercase/no-hyphen/brace formats, UUID inspector with creation time, MD5, SHA-1, SHA-256, SHA-384, SHA-512, HMAC, file hashing, hex or Base64
 
+### MP3 Tag Editor
+Edit MP3 metadata and cover art without uploading the file. [Try it online](https://tools.typinks.com/mp3-tag-editor/)
+
+**Features:** Title, artist, album, album artist, composer, genre, year, track, disc, comment, lyrics and cover art, reads ID3v1 and ID3v2.2/2.3/2.4, keeps tags it doesn't show, no re-encoding
+
 ### Unix Timestamp Converter
 Convert Unix timestamps to dates and back, across time zones. [Try it online](https://tools.typinks.com/timestamp-converter/)
 

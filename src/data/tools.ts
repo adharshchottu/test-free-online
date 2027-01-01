@@ -73,6 +73,12 @@ export const tools: Tool[] = [
     category: "Developer",
   },
   {
+    name: "MP3 Tag Editor",
+    href: "/mp3-tag-editor",
+    description: "Edit the title, artist, album, lyrics and cover art of an MP3 without uploading it.",
+    category: "Audio",
+  },
+  {
     name: "Text Editor",
     href: "/text-editor",
     description: "A lightweight editor with word, character and line counts that saves as you type.",

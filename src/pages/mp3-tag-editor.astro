@@ -1,0 +1,340 @@
+---
+import { Navbar } from "@/components/Navbar";
+import Layout from "../layouts/Layout.astro";
+import Footer from "@/components/Footer.vue";
+import { ScrollUpButton } from "@/components/ScrollUpButton";
+import { GENRES } from "@/lib/id3";
+import "../styles/Theme.css";
+
+const buttonClass =
+    "px-3 py-2 bg-bgDark2 hover:bg-bgDark1 text-primaryText text-sm rounded-lg transition-colors border border-gray-700 hover:border-primaryColor";
+const inputClass =
+    "w-full px-3 py-2 text-sm main-border-gray rounded-lg bg-bgDark2 text-primaryText placeholder-gray-500 focus:outline-none focus:border-primaryColor";
+
+const fields = [
+    { name: "title", label: "Title", wide: true },
+    { name: "artist", label: "Artist" },
+    { name: "album", label: "Album" },
+    { name: "albumArtist", label: "Album artist" },
+    { name: "composer", label: "Composer" },
+    { name: "genre", label: "Genre", list: "genres" },
+    { name: "year", label: "Year", placeholder: "2027", numeric: true },
+    { name: "track", label: "Track", placeholder: "3 or 3/12" },
+    { name: "disc", label: "Disc", placeholder: "1 or 1/2" },
+];
+---
+
+<Layout
+    title="MP3 Tag Editor Online - Free, No Upload"
+    description="Edit MP3 tags online for free: title, artist, album, year, genre, lyrics and cover art. No upload and no quality loss, because it runs entirely in your browser."
+    keywords="mp3 tag editor, id3 tag editor online, edit mp3 metadata, mp3 metadata editor, change mp3 cover art, add album art to mp3, edit mp3 title and artist, mp3 lyrics editor"
+>
+    <Navbar client:load />
+    <section class="pt-16 md:pt-16 lg:pt-24">
+        <div class="w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+            <div class="mb-6">
+                <h1 class="block-big-title">MP3 Tag Editor</h1>
+                <p class="mt-3 text-secondaryText">
+                    Change the title, artist, album, lyrics and cover art of an MP3, then download the updated file.
+                </p>
+            </div>
+
+            <label
+                id="dropZone"
+                class="flex flex-col items-center justify-center gap-2 p-8 text-center bg-bgDark2 rounded-xl border-2 border-dashed border-gray-700 hover:border-primaryColor focus-within:border-primaryColor cursor-pointer transition-colors"
+            >
+                <span id="fileName" class="text-primaryText font-bold break-all">Drop an MP3 here or click to choose one</span>
+                <span id="fileInfo" class="text-sm text-secondaryText">Your file stays on your device.</span>
+                <input id="fileInput" type="file" accept=".mp3,audio/mpeg" class="sr-only" />
+            </label>
+
+            <p id="status" class="mt-4 text-sm text-secondaryText" role="status"></p>
+            <ul id="notes" class="mt-2 text-sm text-yellow-400 list-disc list-inside" hidden></ul>
+
+            <form id="editor" class="mt-6" novalidate hidden>
+                <div class="grid grid-cols-1 md:grid-cols-[260px_1fr] gap-6">
+                    <div>
+                        <span class="block mb-2 text-sm text-secondaryText">Cover art</span>
+                        <div class="w-full max-w-[260px] aspect-square flex items-center justify-center overflow-hidden bg-bgDark2 main-border-gray rounded-xl">
+                            <img id="coverImage" alt="Cover art" class="w-full h-full object-contain" hidden />
+                            <span id="coverEmpty" class="text-sm text-secondaryText">No cover art</span>
+                        </div>
+                        <p id="coverInfo" class="mt-2 text-sm text-secondaryText"></p>
+                        <div class="flex flex-wrap gap-2 mt-3">
+                            <button id="coverBtn" type="button" class={buttonClass}>Choose image</button>
+                            <button id="removeCoverBtn" type="button" class={buttonClass} hidden>Remove</button>
+                        </div>
+                        <input id="coverInput" type="file" accept="image/jpeg,image/png" aria-label="Cover image" hidden />
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 content-start">
+                        {
+                            fields.map((field) => (
+                                <label class:list={["block", field.wide && "sm:col-span-2"]}>
+                                    <span class="block mb-2 text-sm text-secondaryText">{field.label}</span>
+                                    <input
+                                        name={field.name}
+                                        type="text"
+                                        autocomplete="off"
+                                        list={field.list}
+                                        placeholder={field.placeholder}
+                                        inputmode={field.numeric ? "numeric" : undefined}
+                                        class={inputClass}
+                                    />
+                                </label>
+                            ))
+                        }
+                        <datalist id="genres">
+                            {[...GENRES].sort().map((genre) => <option value={genre} />)}
+                        </datalist>
+                        <label class="block sm:col-span-2">
+                            <span class="block mb-2 text-sm text-secondaryText">Comment</span>
+                            <textarea name="comment" rows="2" class:list={[inputClass, "resize-y"]}></textarea>
+                        </label>
+                        <label class="block sm:col-span-2">
+                            <span class="block mb-2 text-sm text-secondaryText">Lyrics</span>
+                            <textarea name="lyrics" rows="6" class:list={[inputClass, "resize-y"]}></textarea>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-2 p-3 mt-6 bg-bgDark3 main-border-gray rounded-xl">
+                    <button type="submit" class="contained-button px-4 py-2 !rounded-lg text-sm">Download MP3</button>
+                    <button id="resetBtn" type="button" class={buttonClass}>Undo changes</button>
+                </div>
+                <p id="saveStatus" class="mt-4 text-sm text-secondaryText" role="status"></p>
+            </form>
+        </div>
+    </section>
+
+    <section class="text-secondaryText leading-8 w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 mt-8 mb-16">
+        <h2 class="text-white text-2xl mb-4">About this MP3 tag editor</h2>
+        <p>
+            Everything runs in your browser, so your music is never uploaded. Only the tags are rewritten:
+            the audio is copied as it is, with no re-encoding and no loss of quality. Your original file isn't
+            changed, and tags that aren't shown here, such as ratings or replay gain, are kept wherever possible.
+        </p>
+        <h2 class="text-white text-2xl mt-8 mb-4">Why does my player still show the old tags?</h2>
+        <p>
+            Many players remember tags from the first time they saw a file. Remove the song from the player's
+            library and add the new file, or rescan the library, to see your changes.
+        </p>
+    </section>
+    <ScrollUpButton client:load />
+    <Footer client:only="vue" />
+</Layout>
+
+<script>
+    import { readMp3, writeMp3, TEXT_FIELDS, type Changes, type Mp3Tags, type Picture, type TextField } from "@/lib/id3";
+
+    const byId = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
+    const dropZone = byId<HTMLLabelElement>("dropZone");
+    const fileInput = byId<HTMLInputElement>("fileInput");
+    const fileName = byId("fileName");
+    const fileInfo = byId("fileInfo");
+    const status = byId("status");
+    const notes = byId<HTMLUListElement>("notes");
+    const editor = byId<HTMLFormElement>("editor");
+    const saveStatus = byId("saveStatus");
+    const coverImage = byId<HTMLImageElement>("coverImage");
+    const coverEmpty = byId("coverEmpty");
+    const coverInfo = byId("coverInfo");
+    const coverInput = byId<HTMLInputElement>("coverInput");
+    const removeCoverBtn = byId<HTMLButtonElement>("removeCoverBtn");
+
+    const control = (name: TextField) => editor.elements.namedItem(name) as HTMLInputElement | HTMLTextAreaElement;
+
+    let tags: Mp3Tags | null = null;
+    let initial = {} as Record<TextField, string>;
+    let newCover: Picture | null | undefined; // undefined means unchanged
+    let latestLoad = 0;
+
+    const setMessage = (element: HTMLElement, message: string, tone: "info" | "error" | "success" = "info") => {
+        element.textContent = message;
+        element.classList.remove("text-secondaryText", "text-red-400", "text-green-400");
+        element.classList.add({ info: "text-secondaryText", error: "text-red-400", success: "text-green-400" }[tone]);
+    };
+
+    const formatSize = (bytes: number) =>
+        bytes < 1024 * 1024 ? `${Math.max(1, Math.round(bytes / 1024))} KB` : `${(bytes / 1024 / 1024).toFixed(1)} MB`;
+
+    const showCover = () => {
+        const cover = newCover === undefined ? tags?.cover : newCover;
+        if (coverImage.src) URL.revokeObjectURL(coverImage.src);
+        coverImage.hidden = !cover;
+        coverEmpty.hidden = !!cover;
+        coverEmpty.textContent = "No cover art";
+        removeCoverBtn.hidden = !cover;
+        if (cover) {
+            coverImage.src = URL.createObjectURL(new Blob([cover.data], { type: cover.mime }));
+            const extra = newCover === undefined && tags!.pictureCount > 1;
+            coverInfo.textContent =
+                formatSize(cover.data.length) +
+                (extra ? `. This file has ${tags!.pictureCount} pictures; Remove deletes all of them.` : "");
+        } else {
+            coverImage.removeAttribute("src");
+            coverInfo.textContent = "";
+        }
+    };
+
+    coverImage.addEventListener("error", () => {
+        if (!coverImage.hasAttribute("src")) return;
+        coverImage.hidden = true;
+        coverEmpty.hidden = false;
+        coverEmpty.textContent = "This image can't be previewed";
+    });
+
+    const fillForm = () => {
+        if (!tags) return;
+        for (const field of TEXT_FIELDS) {
+            control(field).value = tags.fields[field];
+            // Read it back, because the browser normalises line breaks
+            initial[field] = control(field).value;
+        }
+        newCover = undefined;
+        showCover();
+        setMessage(saveStatus, "");
+    };
+
+    const loadFile = async (file: File) => {
+        const load = ++latestLoad;
+        setMessage(status, "Reading tags…");
+        try {
+            const result = await readMp3(file);
+            if (load !== latestLoad) return; // another file was picked in the meantime
+            tags = result;
+            fileName.textContent = file.name;
+            fileInfo.textContent = `${formatSize(file.size)}. Drop or click to open another file.`;
+            notes.replaceChildren(
+                ...result.notes.map((note) => Object.assign(document.createElement("li"), { textContent: note })),
+            );
+            notes.hidden = !result.notes.length;
+            fillForm();
+            editor.hidden = false;
+            setMessage(status, "");
+        } catch (error) {
+            if (load !== latestLoad) return;
+            setMessage(status, `Couldn't open ${file.name}. ${(error as Error).message}`, "error");
+        }
+    };
+
+    const loadCover = async (file: File) => {
+        const load = latestLoad;
+        const data = new Uint8Array(await file.arrayBuffer());
+        if (load !== latestLoad || !tags) return;
+        // Check the contents, since a file's extension can be wrong
+        const mime =
+            data[0] === 0xff && data[1] === 0xd8 ? "image/jpeg" : data[0] === 0x89 && data[1] === 0x50 ? "image/png" : null;
+        if (!mime) {
+            setMessage(saveStatus, "Cover art must be a JPEG or PNG image.", "error");
+            return;
+        }
+        newCover = { mime, data };
+        showCover();
+        setMessage(saveStatus, "");
+    };
+
+    const getChanges = (): Changes => {
+        const text: Changes["text"] = {};
+        for (const field of TEXT_FIELDS) {
+            const value = control(field).value;
+            if (value !== initial[field]) text[field] = value.trim();
+        }
+        return { text, cover: newCover };
+    };
+
+    // Only changed fields are checked, so unusual values already in the file don't block saving
+    const findProblem = ({ text }: Changes): [TextField, string] | null => {
+        if (text.year && !/^\d{4}$/.test(text.year)) return ["year", "Year must have four digits, such as 2027."];
+        for (const field of ["track", "disc"] as const) {
+            if (text[field] && !/^\d+(\/\d+)?$/.test(text[field])) {
+                return [field, `${field === "track" ? "Track" : "Disc"} must be a number, such as 3 or 3/12.`];
+            }
+        }
+        return null;
+    };
+
+    /** Names the download after the title, or keeps the original name if there isn't one */
+    const downloadName = (original: string) => {
+        const name = control("title")
+            .value.replace(/[\\/:*?"<>|\x00-\x1f]/g, " ") // not allowed in Windows file names
+            .replace(/\s+/g, " ")
+            .replace(/^[\s.]+|[\s.]+$/g, "");
+        // Cut by character, so an emoji is never split in half
+        return name ? `${Array.from(name).slice(0, 120).join("").trim()}.mp3` : original;
+    };
+
+    editor.addEventListener("submit", async (event) => {
+        event.preventDefault();
+        if (!tags) return;
+        const changes = getChanges();
+        if (!Object.keys(changes.text).length && changes.cover === undefined) {
+            setMessage(saveStatus, "Nothing has changed yet.");
+            return;
+        }
+        const problem = findProblem(changes);
+        if (problem) {
+            setMessage(saveStatus, problem[1], "error");
+            control(problem[0]).focus();
+            return;
+        }
+        const { file } = tags;
+        try {
+            const result = writeMp3(tags, changes);
+            // Fails if the original was moved or edited since it was opened
+            await file.slice(0, 1).arrayBuffer();
+            const url = URL.createObjectURL(result);
+            const link = document.createElement("a");
+            link.href = url;
+            link.download = downloadName(file.name);
+            link.click();
+            setTimeout(() => URL.revokeObjectURL(url), 60_000);
+            setMessage(saveStatus, `Download started: ${link.download}`, "success");
+        } catch (error) {
+            const message =
+                error instanceof DOMException
+                    ? "The original file was moved or changed. Open it again."
+                    : (error as Error).message;
+            setMessage(saveStatus, `Couldn't save the file. ${message}`, "error");
+        }
+    });
+
+    byId("resetBtn").addEventListener("click", fillForm);
+    byId("coverBtn").addEventListener("click", () => coverInput.click());
+    removeCoverBtn.addEventListener("click", () => {
+        newCover = tags?.cover ? null : undefined;
+        showCover();
+    });
+
+    fileInput.addEventListener("change", () => {
+        const file = fileInput.files?.[0];
+        if (file) loadFile(file);
+        fileInput.value = ""; // lets the same file be picked again
+    });
+    coverInput.addEventListener("change", () => {
+        const file = coverInput.files?.[0];
+        if (file) loadCover(file);
+        coverInput.value = "";
+    });
+
+    // Dropping anywhere works, and stops the browser from navigating to a file that misses the box
+    const isFileDrag = (event: DragEvent) => event.dataTransfer?.types.includes("Files");
+    const highlight = (on: boolean) => dropZone.classList.toggle("!border-primaryColor", on);
+    document.addEventListener("dragover", (event) => {
+        if (!isFileDrag(event)) return;
+        event.preventDefault();
+        highlight(true);
+    });
+    document.addEventListener("dragleave", (event) => {
+        if (!event.relatedTarget) highlight(false);
+    });
+    document.addEventListener("drop", (event) => {
+        if (!isFileDrag(event)) return;
+        event.preventDefault();
+        highlight(false);
+        const file = event.dataTransfer!.files[0];
+        if (!file) return;
+        if (tags && file.type.startsWith("image/")) loadCover(file);
+        else loadFile(file);
+    });
+</script>
