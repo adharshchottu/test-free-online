@@ -19,7 +19,12 @@ Make PNG images smaller without uploading them. [Try it online](https://tools.ty
 
 **Features:** Written in Go and run in the browser with WebAssembly, several images at once, 32 to 256 colours or lossless, dithering, before/after comparison, keeps transparency and colour profiles
 
-The compiled `src/lib/png/compressor.wasm` is committed, so building the site doesn't need Go. After changing the code in `png-compressor-wasm/`, run `go test ./...` there and then `pnpm build:wasm`.
+### GIF Maker
+Turn a video clip or photos into an animated GIF without uploading them. [Try it online](https://tools.typinks.com/gif-maker/)
+
+**Features:** Clips of up to 15 seconds from any video the browser can play, up to 100 photos, size, frame rate and quality settings, only stores what changes between frames, no watermark
+
+The PNG Compressor and GIF Maker share one Go program. Its compiled `src/lib/png/compressor.wasm` is committed, so building the site doesn't need Go. After changing the code in `png-compressor-wasm/`, run `go test ./...` there and then `pnpm build:wasm`.
 
 ## 🔧 Developer Tools
 

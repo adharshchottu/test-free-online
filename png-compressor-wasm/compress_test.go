@@ -34,7 +34,7 @@ func run(t *testing.T, input []byte, opts options) (result, *image.NRGBA) {
 	return res, img
 }
 
-func draw(w, h int, at func(x, y int) color.NRGBA) *image.NRGBA {
+func drawPixels(w, h int, at func(x, y int) color.NRGBA) *image.NRGBA {
 	img := image.NewNRGBA(image.Rect(0, 0, w, h))
 	for y := range h {
 		for x := range w {
@@ -45,7 +45,7 @@ func draw(w, h int, at func(x, y int) color.NRGBA) *image.NRGBA {
 }
 
 func gradient(alpha func(x int) uint8) *image.NRGBA {
-	return draw(256, 128, func(x, y int) color.NRGBA {
+	return drawPixels(256, 128, func(x, y int) color.NRGBA {
 		return color.NRGBA{uint8(x), uint8(y * 2), uint8(255 - x), alpha(x)}
 	})
 }
@@ -63,11 +63,11 @@ func insertAfterHeader(src, extra []byte) []byte {
 }
 
 func TestFewColorsStayExact(t *testing.T) {
-	src := draw(100, 100, func(x, y int) color.NRGBA {
+	src := drawPixels(100, 100, func(x, y int) color.NRGBA {
 		return color.NRGBA{uint8(x / 10 * 20), uint8(y / 10 * 20), 7, uint8(155 + x)}
 	})
 	for _, colors := range []int{0, 256} {
-		small := draw(100, 100, func(x, y int) color.NRGBA { return src.NRGBAAt(x/20*20, y/20*20) })
+		small := drawPixels(100, 100, func(x, y int) color.NRGBA { return src.NRGBAAt(x/20*20, y/20*20) })
 		res, got := run(t, encode(t, small), options{colors, true})
 		if !res.Lossless || res.Kept || !bytes.Equal(got.Pix, small.Pix) {
 			t.Errorf("colors=%d: lossless=%v kept=%v", colors, res.Lossless, res.Kept)

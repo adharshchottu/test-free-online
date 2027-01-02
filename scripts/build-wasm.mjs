@@ -1,4 +1,4 @@
-// Compiles the Go PNG compressor to WebAssembly. Needs Go installed.
+// Compiles the Go PNG compressor and GIF maker to WebAssembly. Needs Go installed.
 // The output is committed, so building the site itself doesn't need Go.
 import { execFileSync } from "node:child_process";
 import { copyFileSync, statSync } from "node:fs";

@@ -45,6 +45,12 @@ const (
 	binCount    = 1 << 22
 )
 
+// Reused for every image, because a GIF needs them for each frame. Nothing here runs in parallel.
+var (
+	binSlots     [binCount]int32
+	nearestCache [binCount]uint16
+)
+
 func binIndex(c *vec, opaque bool) int {
 	alpha := opaqueAlpha
 	if !opaque {
@@ -55,7 +61,8 @@ func binIndex(c *vec, opaque bool) int {
 
 // histogram returns the colours of opaque and see-through pixels, ignoring fully transparent ones
 func histogram(img *image.NRGBA) (opaque, translucent []bin, hasClear bool) {
-	slots := make([]int32, binCount)
+	slots := binSlots[:]
+	clear(slots)
 	var bins []bin
 	var isOpaque []bool
 	for i := 0; i+3 < len(img.Pix); i += 4 {
@@ -161,8 +168,8 @@ func nearest(colors []vec, c *vec) int {
 	return best
 }
 
-func refine(colors []vec, bins []bin) {
-	for range 3 {
+func refine(colors []vec, bins []bin, passes int) {
+	for range passes {
 		sums := make([][5]float64, len(colors))
 		for i := range bins {
 			s := &sums[nearest(colors, &bins[i].color)]
@@ -203,7 +210,8 @@ func newGroup(colors []vec, offset int) group {
 	return g
 }
 
-func quantize(img *image.NRGBA, count int, dither bool) *image.Paletted {
+// quantize draws the image with at most count colours. More passes give better colours but take longer.
+func quantize(img *image.NRGBA, count int, dither bool, passes int) *image.Paletted {
 	opaqueBins, translucentBins, hasClear := histogram(img)
 	available := count
 	if hasClear {
@@ -219,8 +227,8 @@ func quantize(img *image.NRGBA, count int, dither bool) *image.Paletted {
 	}
 	translucent := medianCut(translucentBins, translucentCount)
 	opaque := medianCut(opaqueBins, available-len(translucent))
-	refine(translucent, translucentBins)
-	refine(opaque, opaqueBins)
+	refine(translucent, translucentBins, passes)
+	refine(opaque, opaqueBins, passes)
 
 	// See-through colours come first, because PNG stores alpha only up to the last one
 	var palette color.Palette
@@ -259,7 +267,8 @@ const ditherStrength = 0.8
 
 func assign(img *image.NRGBA, dst *image.Paletted, opaque, translucent *group, dither bool) {
 	width, height := img.Rect.Dx(), img.Rect.Dy()
-	cache := make([]uint16, binCount) // nearest colour + 1 for each histogram bin
+	cache := nearestCache[:] // nearest colour + 1 for each histogram bin
+	clear(cache)
 	// Errors for this row and the next, with a spare pixel at both ends
 	current, next := make([]vec, width+2), make([]vec, width+2)
 	last := [2]int{}

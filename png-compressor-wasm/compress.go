@@ -1,4 +1,4 @@
-// Package main is a PNG compressor that is compiled to WebAssembly and runs in the visitor's browser.
+// Package main holds the PNG compressor and GIF maker. It is compiled to WebAssembly and runs in the visitor's browser.
 // It only uses Go's standard library. main_js.go connects it to the page.
 package main
 
@@ -65,7 +65,7 @@ func compressPNG(input []byte, opts options) (result, error) {
 	} else if opts.Colors == 0 {
 		output = simplest(img)
 	} else {
-		output = quantize(img, opts.Colors, opts.Dither)
+		output = quantize(img, opts.Colors, opts.Dither, 3)
 		res.Lossless = false
 	}
 
