@@ -10,6 +10,7 @@
     "dev": "astro dev --host",
     "start": "astro dev",
     "build": "astro build",
+    "build:wasm": "node scripts/build-wasm.mjs",
     "preview": "astro preview",
     "astro": "astro"
   },

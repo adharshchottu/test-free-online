@@ -14,6 +14,13 @@ Environmental awareness poster creator with custom backgrounds and text styling.
 
 **Features:** Custom backgrounds, text styling, font/layout adjustment, PNG export
 
+### PNG Compressor
+Make PNG images smaller without uploading them. [Try it online](https://tools.typinks.com/png-compressor/)
+
+**Features:** Written in Go and run in the browser with WebAssembly, several images at once, 32 to 256 colours or lossless, dithering, before/after comparison, keeps transparency and colour profiles
+
+The compiled `src/lib/png/compressor.wasm` is committed, so building the site doesn't need Go. After changing the code in `png-compressor-wasm/`, run `go test ./...` there and then `pnpm build:wasm`.
+
 ## 🔧 Developer Tools
 
 ### Server Side Events (SSE) Tester
