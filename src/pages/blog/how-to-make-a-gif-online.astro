@@ -1,0 +1,200 @@
+---
+import { Image } from "astro:assets";
+import { Navbar } from "../../components/Navbar";
+import { ScrollUpButton } from "../../components/ScrollUpButton";
+import Layout from "../../layouts/Layout.astro";
+import Footer from "@/components/Footer.vue";
+import gifMakerBannerImage from "../../assets/images/blog/gif-maker.png";
+---
+
+<Layout
+  title="How to Make a GIF From a Video or Photos"
+  ogImage="blog/gif-maker.png"
+  description="Learn how to turn a video clip or photos into an animated GIF online, which size and frame rate to choose, and how to keep the file small. Free, with no watermark and no upload."
+  keywords="how to make a gif, video to gif, mp4 to gif, photos to gif, gif maker no watermark, reduce gif size, create animated gif online, screen recording to gif"
+  author="Typinks Tools"
+  publishedDate="2027-01-02"
+  modifiedDate="2027-01-02"
+  articleSchema={true}
+>
+  <Navbar client:load />
+  <div class="flex justify-center bg-bgDark2 relative pt-2">
+    <div class="px-2 sm:px-4">
+      <article
+        class="p-8 text-center rounded-3xl w-full lg:w-[1200px] 2xl:w-[1400px] mb-24 mt-16 sm:mt-24"
+      >
+        <header class="mb-12">
+          <div class="text-sm text-secondaryText my-4">2 January 2027</div>
+          <h1
+            class="text-4xl sm:text-6xl lg:text-7xl xl:text-8xl font-bold tracking-tight leading-none pb-3 mb-3 bg-gradient-to-r from-white via-fuchsia-200 to-fuchsia-400 bg-clip-text text-transparent"
+          >
+            GIF Maker
+          </h1>
+          <h2 class="text-2xl text-gray-300">
+            Turn video clips and photos into GIFs, with no upload and no watermark
+          </h2>
+        </header>
+
+        <Image
+          src={gifMakerBannerImage}
+          alt="GIF Maker - turn a video or photos into an animated GIF online"
+          class="rounded-xl mb-8 md:w-2/4 mx-auto mt-8"
+        />
+
+        <section
+          class="text-secondaryText !leading-8 sm:!leading-10 sm:text-xl text-left sm:text-justify mx-auto w-full md:w-10/12 lg:w-2/3 mt-16"
+        >
+          <a
+            href="https://tools.typinks.com/gif-maker/"
+            target="_blank"
+            class="text-fuchsia-300 font-bold">The GIF Maker</a
+          > turns part of a video, or a set of photos, into an animated GIF. It is
+          handy for reactions, quick tutorials, product demos and
+          before-and-after pictures. Everything happens in your browser: your
+          files are never uploaded, and no watermark is added.
+
+          <h2 class="text-white text-2xl my-4">Why Use a GIF?</h2>
+          <p>
+            A GIF plays by itself, repeats forever and works almost everywhere,
+            including chats, emails, documents and forums. Nobody has to press
+            play. The trade-offs are that GIFs have no sound, are limited to 256
+            colours per frame, and are usually larger than a video of the same
+            length.
+          </p>
+
+          <h2 class="text-white text-2xl my-4">How to Turn a Video Into a GIF</h2>
+
+          <h4 class="text-white text-xl my-3">Step 1: Open Your Video</h4>
+          <p>
+            Drop a video onto the page, or click the box to choose one. MP4 and
+            WebM almost always work.
+          </p>
+
+          <h4 class="text-white text-xl my-3">Step 2: Choose the Part You Want</h4>
+          <p>
+            Type the start and end in seconds. Or play the video, pause at the
+            right moment, and click "Start at current time" or "End at current
+            time". A clip can be up to 15 seconds long.
+          </p>
+
+          <h4 class="text-white text-xl my-3">Step 3: Pick the Settings</h4>
+          <p>
+            Choose the size, frames per second and quality. The starting
+            settings are a good balance for most clips.
+          </p>
+
+          <h4 class="text-white text-xl my-3">Step 4: Create and Download</h4>
+          <p>
+            Click "Create GIF". You will see the result and its file size before
+            you download it, so you can adjust the settings and try again.
+          </p>
+
+          <h2 class="text-white text-2xl my-4">How to Make a GIF From Photos</h2>
+          <p>
+            Drop your photos onto the page together. Use the arrows to change
+            their order and the cross to remove one, then set how many seconds
+            each photo is shown. You can use up to 100 photos.
+          </p>
+          <p>
+            The first photo sets the shape of the GIF. Photos with a different
+            shape are fitted inside it with black bars, so for the best result
+            use photos of the same shape.
+          </p>
+
+          <h2 class="text-white text-2xl my-4">Which Settings Should You Choose?</h2>
+          <ul class="list-disc list-inside space-y-2 my-4">
+            <li>
+              <strong>Size:</strong> 320 or 480 px suits chats and emails. Use
+              640 or 800 px when people need to read text, such as in a software
+              demo
+            </li>
+            <li>
+              <strong>Frames per second:</strong> 10 works for most clips.
+              Choose 15 or 20 for fast movement, or 5 for slides and slow screen
+              recordings
+            </li>
+            <li>
+              <strong>Quality:</strong> Medium is fine for most clips. High
+              helps with colourful footage, and Low gives a smaller file
+            </li>
+            <li>
+              <strong>Smooth gradients:</strong> Keep it on for skies, skin and
+              shadows. Turn it off for flat graphics and smaller files
+            </li>
+          </ul>
+
+          <h2 class="text-white text-2xl my-4">How to Make a GIF Smaller</h2>
+          <p>
+            GIFs grow quickly. If yours is too large, try these in order:
+          </p>
+          <ul class="list-disc list-inside space-y-2 my-4">
+            <li>
+              Shorten the clip. Two or three seconds is often enough
+            </li>
+            <li>
+              Choose a smaller size
+            </li>
+            <li>
+              Use fewer frames per second
+            </li>
+            <li>
+              Lower the quality, and turn off Smooth gradients
+            </li>
+            <li>
+              Pick a clip where the camera stays still
+            </li>
+          </ul>
+          <p>
+            The last one matters more than you might expect. This tool only
+            stores what changes from one frame to the next, so a still
+            background takes almost no space. In our tests, a 3-second clip with
+            a still background was about 100 KB, while a 5-second clip with a
+            moving camera was 2.4 MB.
+          </p>
+
+          <h2 class="text-white text-2xl my-4">What If My Video Won't Open?</h2>
+          <p>
+            The tool can open any video your browser can play. Some phones
+            record in a format called HEVC (H.265), which not every browser
+            supports. Try another browser, or change your phone's camera setting
+            to the more compatible format (H.264).
+          </p>
+
+          <h2 class="text-white text-2xl my-4">Private by Design</h2>
+          <p>
+            Many GIF makers upload your video to a server first. This one reads
+            the video in your browser and builds the GIF with a small program
+            written in Go, which runs on your own device using WebAssembly. Your
+            videos and photos never leave it.
+          </p>
+
+          <h2 class="text-white text-2xl my-4">Conclusion</h2>
+          <p>
+            A short clip, a sensible size and a still camera are all it takes to
+            make a good GIF. Make yours at{" "}
+            <a
+              href="https://tools.typinks.com/gif-maker/"
+              target="_blank"
+              class="text-fuchsia-300 font-bold"
+              >tools.typinks.com/gif-maker</a
+            >.
+          </p>
+
+          <div class="mt-12 p-6 bg-bgDark3 rounded-xl border border-gray-700">
+            <h4 class="text-white text-xl mb-4">Got a Clip Worth Repeating?</h4>
+            <p class="mb-4">Turn it into a GIF in your browser, with no upload and no watermark.</p>
+            <a
+              href="https://tools.typinks.com/gif-maker/"
+              target="_blank"
+              class="inline-block px-6 py-3 bg-gradient-to-r from-fuchsia-700 to-pink-700 text-white font-semibold rounded-lg hover:from-fuchsia-800 hover:to-pink-800 transition-all"
+            >
+              Launch GIF Maker
+            </a>
+          </div>
+        </section>
+      </article>
+    </div>
+  </div>
+  <ScrollUpButton client:load />
+  <Footer client:only="vue" />
+</Layout>

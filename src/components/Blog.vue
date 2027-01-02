@@ -50,12 +50,27 @@ import uuidHashGenerator from "../assets/images/thumbnail/uuid-hash-generator.pn
 import timestampConverter from "../assets/images/thumbnail/timestamp-converter.png";
 import mp3TagEditor from "../assets/images/thumbnail/mp3-tag-editor.png";
 import pngCompressor from "../assets/images/thumbnail/png-compressor.png";
+import gifMaker from "../assets/images/thumbnail/gif-maker.png";
 
 export default {
     name: "Blog",
     data() {
         return {
             blogData: [
+                {
+                    title: "How to Make a GIF From a Video or Photos",
+                    subtitle:
+                        "Turn a clip or photos into an animated GIF, choose the right settings, and keep the file small.",
+                    image: gifMaker,
+                    link: 'how-to-make-a-gif-online'
+                },
+                {
+                    title: "Comment créer un GIF à partir d'une vidéo ou de photos",
+                    subtitle:
+                        "Transformez un extrait ou des photos en GIF animé, choisissez les bons réglages et gardez un fichier léger.",
+                    image: gifMaker,
+                    link: 'comment-creer-un-gif-en-ligne'
+                },
                 {
                     title: "How to Compress PNG Images Online",
                     subtitle:

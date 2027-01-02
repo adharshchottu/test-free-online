@@ -1,0 +1,210 @@
+---
+import { Image } from "astro:assets";
+import { Navbar } from "../../components/Navbar";
+import { ScrollUpButton } from "../../components/ScrollUpButton";
+import Layout from "../../layouts/Layout.astro";
+import Footer from "@/components/Footer.vue";
+import gifMakerBannerImage from "../../assets/images/blog/gif-maker.png";
+---
+
+<Layout
+  title="Comment créer un GIF à partir d'une vidéo ou de photos"
+  ogImage="blog/gif-maker.png"
+  description="Apprenez à transformer un extrait vidéo ou des photos en GIF animé en ligne, à choisir la taille et le nombre d'images par seconde, et à alléger le fichier. Gratuit, sans filigrane et sans envoi."
+  lang="fr"
+  keywords="créer un gif, vidéo en gif, mp4 en gif, photos en gif, créateur de gif sans filigrane, réduire taille gif, gif animé en ligne, capture vidéo en gif"
+  author="Typinks Tools"
+  publishedDate="2027-01-02"
+  modifiedDate="2027-01-02"
+  articleSchema={true}
+>
+  <Navbar client:load />
+  <div class="flex justify-center bg-bgDark2 relative pt-2">
+    <div class="px-2 sm:px-4">
+      <article
+        class="p-8 text-center rounded-3xl w-full lg:w-[1200px] 2xl:w-[1400px] mb-24 mt-16 sm:mt-24"
+      >
+        <header class="mb-12">
+          <div class="text-sm text-secondaryText my-4">2 janvier 2027</div>
+          <h1
+            class="text-4xl sm:text-6xl lg:text-7xl xl:text-8xl font-bold tracking-tight leading-none pb-3 mb-3 bg-gradient-to-r from-white via-fuchsia-200 to-fuchsia-400 bg-clip-text text-transparent"
+          >
+            Créateur de GIF
+          </h1>
+          <h2 class="text-2xl text-gray-300">
+            Transformez vidéos et photos en GIF, sans envoi et sans filigrane
+          </h2>
+        </header>
+
+        <Image
+          src={gifMakerBannerImage}
+          alt="Créateur de GIF - transformer une vidéo ou des photos en GIF animé en ligne"
+          class="rounded-xl mb-8 md:w-2/4 mx-auto mt-8"
+        />
+
+        <section
+          class="text-secondaryText !leading-8 sm:!leading-10 sm:text-xl text-left sm:text-justify mx-auto w-full md:w-10/12 lg:w-2/3 mt-16"
+        >
+          <a
+            href="https://tools.typinks.com/gif-maker/"
+            target="_blank"
+            class="text-fuchsia-300 font-bold">Le Créateur de GIF</a
+          > transforme un extrait de vidéo, ou une série de photos, en GIF animé.
+          Il est pratique pour les réactions, les petits tutoriels, les
+          démonstrations de produits et les images avant/après. Tout se passe
+          dans votre navigateur : vos fichiers ne sont jamais envoyés en ligne
+          et aucun filigrane n'est ajouté.
+
+          <h2 class="text-white text-2xl my-4">Pourquoi utiliser un GIF ?</h2>
+          <p>
+            Un GIF se lance tout seul, tourne en boucle et fonctionne presque
+            partout : messageries, e-mails, documents et forums. Personne n'a
+            besoin d'appuyer sur lecture. En contrepartie, un GIF n'a pas de
+            son, se limite à 256 couleurs par image, et pèse en général plus
+            lourd qu'une vidéo de même durée.
+          </p>
+
+          <h2 class="text-white text-2xl my-4">Comment transformer une vidéo en GIF</h2>
+
+          <h4 class="text-white text-xl my-3">Étape 1 : Ouvrez votre vidéo</h4>
+          <p>
+            Déposez une vidéo sur la page, ou cliquez sur le cadre pour en
+            choisir une. Les formats MP4 et WebM fonctionnent presque toujours.
+          </p>
+
+          <h4 class="text-white text-xl my-3">Étape 2 : Choisissez l'extrait</h4>
+          <p>
+            Saisissez le début et la fin en secondes. Vous pouvez aussi lire la
+            vidéo, la mettre en pause au bon moment, puis cliquer sur « Start at
+            current time » (début) ou « End at current time » (fin). Un extrait
+            peut durer jusqu'à 15 secondes.
+          </p>
+
+          <h4 class="text-white text-xl my-3">Étape 3 : Réglez les options</h4>
+          <p>
+            Choisissez la taille, le nombre d'images par seconde et la qualité.
+            Les réglages de départ conviennent à la plupart des extraits.
+          </p>
+
+          <h4 class="text-white text-xl my-3">Étape 4 : Créez et téléchargez</h4>
+          <p>
+            Cliquez sur « Create GIF ». Le résultat et sa taille s'affichent
+            avant le téléchargement : vous pouvez donc ajuster les réglages et
+            recommencer.
+          </p>
+
+          <h2 class="text-white text-2xl my-4">Comment créer un GIF à partir de photos</h2>
+          <p>
+            Déposez toutes vos photos ensemble sur la page. Les flèches changent
+            leur ordre et la croix en retire une. Indiquez ensuite la durée
+            d'affichage de chaque photo, en secondes. Vous pouvez utiliser
+            jusqu'à 100 photos.
+          </p>
+          <p>
+            La première photo définit les proportions du GIF. Les photos de
+            proportions différentes y sont placées avec des bandes noires : pour
+            un meilleur résultat, utilisez des photos de mêmes proportions.
+          </p>
+
+          <h2 class="text-white text-2xl my-4">Quels réglages choisir ?</h2>
+          <ul class="list-disc list-inside space-y-2 my-4">
+            <li>
+              <strong>Taille (Size) :</strong> 320 ou 480 px conviennent aux
+              messageries et aux e-mails. Préférez 640 ou 800 px quand il y a du
+              texte à lire, par exemple pour montrer un logiciel
+            </li>
+            <li>
+              <strong>Images par seconde (Frames per second) :</strong> 10
+              suffit le plus souvent. Choisissez 15 ou 20 pour les mouvements
+              rapides, ou 5 pour des diapositives et des captures d'écran lentes
+            </li>
+            <li>
+              <strong>Qualité (Quality) :</strong> Medium convient à la plupart
+              des extraits. High aide pour les images très colorées, et Low
+              donne un fichier plus léger
+            </li>
+            <li>
+              <strong>Dégradés lissés (Smooth gradients) :</strong> À garder
+              pour les ciels, la peau et les ombres. À désactiver pour les
+              visuels aux couleurs unies et les fichiers plus légers
+            </li>
+          </ul>
+
+          <h2 class="text-white text-2xl my-4">Comment alléger un GIF</h2>
+          <p>
+            Un GIF devient vite lourd. Si le vôtre est trop gros, essayez ces
+            solutions dans l'ordre :
+          </p>
+          <ul class="list-disc list-inside space-y-2 my-4">
+            <li>
+              Raccourcissez l'extrait. Deux ou trois secondes suffisent souvent
+            </li>
+            <li>
+              Choisissez une taille plus petite
+            </li>
+            <li>
+              Réduisez le nombre d'images par seconde
+            </li>
+            <li>
+              Baissez la qualité et désactivez « Smooth gradients »
+            </li>
+            <li>
+              Choisissez un extrait où la caméra ne bouge pas
+            </li>
+          </ul>
+          <p>
+            Ce dernier point compte plus qu'on ne le pense. L'outil n'enregistre
+            que ce qui change d'une image à l'autre : un arrière-plan fixe ne
+            prend donc presque pas de place. Lors de nos tests, un extrait de 3
+            secondes avec un arrière-plan fixe pesait environ 100 Ko, contre 2,4
+            Mo pour un extrait de 5 secondes avec une caméra en mouvement.
+          </p>
+
+          <h2 class="text-white text-2xl my-4">Que faire si ma vidéo ne s'ouvre pas ?</h2>
+          <p>
+            L'outil ouvre toutes les vidéos que votre navigateur sait lire.
+            Certains téléphones enregistrent au format HEVC (H.265), que tous
+            les navigateurs ne prennent pas en charge. Essayez un autre
+            navigateur, ou choisissez le format le plus compatible (H.264) dans
+            les réglages de l'appareil photo de votre téléphone.
+          </p>
+
+          <h2 class="text-white text-2xl my-4">Une conception respectueuse de la vie privée</h2>
+          <p>
+            De nombreux créateurs de GIF envoient d'abord votre vidéo sur un
+            serveur. Celui-ci lit la vidéo dans votre navigateur et fabrique le
+            GIF avec un petit programme écrit en Go, qui s'exécute sur votre
+            propre appareil grâce à WebAssembly. Vos vidéos et vos photos ne le
+            quittent jamais.
+          </p>
+
+          <h2 class="text-white text-2xl my-4">Conclusion</h2>
+          <p>
+            Un extrait court, une taille raisonnable et une caméra fixe : il
+            n'en faut pas plus pour réussir un GIF. Créez le vôtre sur{" "}
+            <a
+              href="https://tools.typinks.com/gif-maker/"
+              target="_blank"
+              class="text-fuchsia-300 font-bold"
+              >tools.typinks.com/gif-maker</a
+            >.
+          </p>
+
+          <div class="mt-12 p-6 bg-bgDark3 rounded-xl border border-gray-700">
+            <h4 class="text-white text-xl mb-4">Un extrait à revoir en boucle ?</h4>
+            <p class="mb-4">Transformez-le en GIF dans votre navigateur, sans envoi et sans filigrane.</p>
+            <a
+              href="https://tools.typinks.com/gif-maker/"
+              target="_blank"
+              class="inline-block px-6 py-3 bg-gradient-to-r from-fuchsia-700 to-pink-700 text-white font-semibold rounded-lg hover:from-fuchsia-800 hover:to-pink-800 transition-all"
+            >
+              Lancer le créateur de GIF
+            </a>
+          </div>
+        </section>
+      </article>
+    </div>
+  </div>
+  <ScrollUpButton client:load />
+  <Footer client:only="vue" />
+</Layout>

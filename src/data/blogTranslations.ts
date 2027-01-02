@@ -18,6 +18,7 @@ export const blogTranslations: Record<string, string> = {
   "how-to-convert-unix-timestamp-online": "comment-convertir-timestamp-unix-en-ligne",
   "how-to-edit-mp3-tags-online": "comment-modifier-tags-mp3-en-ligne",
   "how-to-compress-png-online": "comment-compresser-png-en-ligne",
+  "how-to-make-a-gif-online": "comment-creer-un-gif-en-ligne",
 };
 
 export const getBlogAlternates = (pathname: string) => {

@@ -14,6 +14,7 @@ const labelClass = "text-sm text-secondaryText flex items-center gap-2 [&[hidden
 <Layout
     title="GIF Maker Online - Video or Photos to GIF, No Upload"
     description="Turn a video clip or photos into an animated GIF online for free. Choose the part, size, speed and quality. No upload and no watermark, because it runs in your browser."
+    ogImage="blog/gif-maker.png"
     keywords="gif maker, video to gif, mp4 to gif, webm to gif, photos to gif, images to gif, make gif online, gif creator no watermark, animated gif maker"
 >
     <Navbar client:load />
@@ -130,7 +131,9 @@ const labelClass = "text-sm text-secondaryText flex items-center gap-2 [&[hidden
         <p>
             Your browser reads the video or photos, and a small program written in Go turns them into a GIF using
             WebAssembly. Nothing is uploaded, and no watermark is added. A video clip can be up to 15 seconds long, and
-            GIFs never have sound.
+            GIFs never have sound. Read the
+            <a href="/blog/how-to-make-a-gif-online/" class="text-pink-400 font-bold">full guide</a>
+            for step-by-step help.
         </p>
         <h2 class="text-white text-2xl mt-8 mb-4">How do I make the GIF smaller?</h2>
         <p>
