@@ -86,6 +86,9 @@ var allowedURLs = []string{
 	"https://tools.typinks.com/mp3-tag-editor",
 	"https://tools.typinks.com/blog/how-to-edit-mp3-tags-online",
 	"https://tools.typinks.com/blog/comment-modifier-tags-mp3-en-ligne",
+	"https://tools.typinks.com/png-compressor",
+	"https://tools.typinks.com/blog/how-to-compress-png-online",
+	"https://tools.typinks.com/blog/comment-compresser-png-en-ligne",
 }
 
 var allowedUsers = []string{
