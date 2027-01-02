@@ -19,6 +19,12 @@ export const tools: Tool[] = [
     category: "Design",
   },
   {
+    name: "PNG Compressor",
+    href: "/png-compressor",
+    description: "Make PNG images much smaller, several at a time, without uploading them.",
+    category: "Design",
+  },
+  {
     name: "SSE Tester",
     href: "/sse",
     description: "Connect to a server-sent events endpoint and watch messages arrive in real time.",

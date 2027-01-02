@@ -1,0 +1,333 @@
+---
+import { Navbar } from "@/components/Navbar";
+import Layout from "../layouts/Layout.astro";
+import Footer from "@/components/Footer.vue";
+import { ScrollUpButton } from "@/components/ScrollUpButton";
+import "../styles/Theme.css";
+
+const buttonClass =
+    "px-3 py-2 bg-bgDark2 hover:bg-bgDark1 text-primaryText text-sm rounded-lg transition-colors border border-gray-700 hover:border-primaryColor disabled:opacity-50 disabled:pointer-events-none";
+const checkerboard =
+    "background: repeating-conic-gradient(rgb(70 71 77) 0% 25%, rgb(48 49 54) 0% 50%) 50% / 20px 20px";
+---
+
+<Layout
+    title="PNG Compressor Online - Free, No Upload"
+    description="Make PNG images smaller online for free. Compress several at once, keep transparency and compare before and after. No upload, because it all runs in your browser."
+    ogImage="blog/png-compressor.png"
+    keywords="png compressor, compress png online, reduce png file size, png optimizer, shrink png, lossless png compression, compress png without uploading, transparent png compressor"
+>
+    <Navbar client:load />
+    <section class="pt-16 md:pt-16 lg:pt-24">
+        <div class="w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+            <div class="mb-6">
+                <h1 class="block-big-title">PNG Compressor</h1>
+                <p class="mt-3 text-secondaryText">
+                    Make PNG images smaller while keeping their transparency. Add as many as you like.
+                </p>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-4 p-3 mb-4 bg-bgDark3 main-border-gray rounded-xl">
+                <label class="text-sm text-secondaryText flex items-center gap-2">
+                    Quality
+                    <select id="colors" class="bg-bgDark2 text-primaryText text-sm rounded-lg border border-gray-700 px-2 py-2">
+                        <option value="256">High (256 colours)</option>
+                        <option value="128">Medium (128 colours)</option>
+                        <option value="64">Low (64 colours)</option>
+                        <option value="32">Lowest (32 colours)</option>
+                        <option value="0">Lossless (no change)</option>
+                    </select>
+                </label>
+                <label class="text-sm text-secondaryText flex items-center gap-2" title="Hides colour bands in gradients. Turn it off for smaller files.">
+                    <input id="dither" type="checkbox" checked class="accent-primaryColor" />
+                    Smooth gradients
+                </label>
+                <button id="clearBtn" class:list={[buttonClass, "ml-auto"]} disabled>Clear all</button>
+            </div>
+
+            <label
+                id="dropZone"
+                class="flex flex-col items-center justify-center gap-2 p-8 text-center bg-bgDark2 rounded-xl border-2 border-dashed border-gray-700 hover:border-primaryColor focus-within:border-primaryColor cursor-pointer transition-colors"
+            >
+                <span class="text-primaryText font-bold">Drop PNG images here or click to choose</span>
+                <span class="text-sm text-secondaryText">Your images stay on your device.</span>
+                <input id="fileInput" type="file" accept=".png,image/png" multiple class="sr-only" />
+            </label>
+
+            <p id="status" class="mt-4 text-sm text-secondaryText" role="status"></p>
+            <ul id="list" class="mt-4 space-y-2"></ul>
+
+            <div id="compare" class="mt-6" hidden>
+                <h2 class="content-title mb-3 break-all">Compare: <span id="compareName"></span></h2>
+                <div class="relative w-fit max-w-full mx-auto overflow-hidden rounded-xl main-border-gray" style={checkerboard}>
+                    <img id="before" alt="Original image" class="block max-w-full max-h-[70vh]" />
+                    <div id="afterBox" class="absolute inset-0" style={checkerboard}>
+                        <img id="after" alt="Compressed image" class="block w-full h-full" />
+                    </div>
+                    <div id="divider" class="absolute inset-y-0 w-0.5 -ml-px bg-white pointer-events-none"></div>
+                </div>
+                <label class="block mt-3 text-sm text-secondaryText">
+                    <span class="flex justify-between"><span>Original</span><span>Compressed</span></span>
+                    <input id="slider" type="range" min="0" max="100" value="50" aria-label="Move between the original and compressed image" class="w-full accent-primaryColor" />
+                </label>
+            </div>
+        </div>
+    </section>
+
+    <template id="rowTemplate">
+        <li class="flex flex-wrap items-center gap-x-4 gap-y-2 p-3 bg-bgDark3 main-border-gray rounded-xl">
+            <div class="grow basis-48 min-w-0">
+                <p data-name class="text-sm text-primaryText truncate"></p>
+                <p data-info class="text-sm text-secondaryText"></p>
+            </div>
+            <div data-actions class="flex gap-2 [&[hidden]]:hidden" hidden>
+                <button data-compare type="button" class={buttonClass}>Compare</button>
+                <button data-download type="button" class="contained-button px-4 py-2 !rounded-lg text-sm">Download</button>
+            </div>
+        </li>
+    </template>
+
+    <section class="text-secondaryText leading-8 w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 mt-8 mb-16">
+        <h2 class="text-white text-2xl mb-4">About this PNG compressor</h2>
+        <p>
+            Most PNG images store millions of possible colours but only need a few hundred. This tool picks the
+            best colours for each image, which usually makes the file much smaller with little visible change. Choose
+            Lossless to keep every pixel exactly as it is. If an image can't be made smaller, you get the original back.
+        </p>
+        <p class="mt-4">
+            The compressor is written in Go and runs in your browser using WebAssembly, so your images are never
+            uploaded. Colour profiles are kept, while other hidden details such as comments, dates and location are removed
+            from every image that gets smaller.
+        </p>
+        <h2 class="text-white text-2xl mt-8 mb-4">Which quality should I choose?</h2>
+        <p>
+            High suits almost everything. Logos, icons and screenshots often look the same on Medium or Low. Photos
+            are usually far smaller as JPG or WebP, so use PNG for them only when you need transparency.
+        </p>
+    </section>
+    <ScrollUpButton client:load />
+    <Footer client:only="vue" />
+</Layout>
+
+<script>
+    import type { Job, Reply } from "@/lib/png/worker";
+
+    interface Item {
+        file: File;
+        row: HTMLLIElement;
+        originalUrl: string;
+        result?: { url: string; size: number };
+    }
+
+    const byId = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
+    const colors = byId<HTMLSelectElement>("colors");
+    const dither = byId<HTMLInputElement>("dither");
+    const clearBtn = byId<HTMLButtonElement>("clearBtn");
+    const dropZone = byId("dropZone");
+    const fileInput = byId<HTMLInputElement>("fileInput");
+    const status = byId("status");
+    const list = byId<HTMLUListElement>("list");
+    const compare = byId("compare");
+    const before = byId<HTMLImageElement>("before");
+    const after = byId<HTMLImageElement>("after");
+    const slider = byId<HTMLInputElement>("slider");
+    const rowTemplate = byId<HTMLTemplateElement>("rowTemplate");
+
+    let items: Item[] = [];
+    let compared: Item | null = null;
+    let worker: Worker | null = null;
+    let queue: { item: Item; job: Job }[] = [];
+    let running: { item: Item; job: Job } | null = null;
+    let nextId = 1;
+
+    const part = <T extends HTMLElement>(item: Item, name: string) => item.row.querySelector(`[data-${name}]`) as T;
+
+    const formatSize = (bytes: number) =>
+        bytes < 1024 ? `${bytes} B` : bytes < 1024 * 1024 ? `${(bytes / 1024).toFixed(1)} KB` : `${(bytes / 1024 / 1024).toFixed(2)} MB`;
+
+    const setInfo = (item: Item, message: string, tone: "info" | "error" | "success" = "info") => {
+        const info = part(item, "info");
+        info.textContent = message;
+        info.className = `text-sm ${{ info: "text-secondaryText", error: "text-red-400", success: "text-green-400" }[tone]}`;
+    };
+
+    const updateStatus = () => {
+        const left = queue.length + (running ? 1 : 0);
+        const done = items.filter((item) => item.result);
+        clearBtn.disabled = !items.length;
+        if (left) {
+            status.textContent = `Compressing… ${left} left`;
+        } else if (done.length > 1) {
+            const original = done.reduce((total, item) => total + item.file.size, 0);
+            const compressed = done.reduce((total, item) => total + item.result!.size, 0);
+            status.textContent = `${done.length} images: ${formatSize(original)} → ${formatSize(compressed)}, saving ${formatSize(original - compressed)}.`;
+        } else {
+            status.textContent = "";
+        }
+    };
+
+    /* Comparison */
+
+    const moveDivider = () => {
+        byId("afterBox").style.clipPath = `inset(0 0 0 ${slider.value}%)`;
+        byId("divider").style.left = `${slider.value}%`;
+    };
+
+    const showComparison = (item: Item | null) => {
+        compared = item;
+        compare.hidden = !item?.result;
+        if (!item?.result) return;
+        byId("compareName").textContent = item.file.name;
+        before.src = item.originalUrl;
+        after.src = item.result.url;
+        moveDivider();
+    };
+
+    /* Compressing one image at a time */
+
+    const clearResult = (item: Item) => {
+        if (item.result) URL.revokeObjectURL(item.result.url);
+        item.result = undefined;
+        part(item, "actions").hidden = true;
+    };
+
+    const stopWorker = () => {
+        worker?.terminate();
+        worker = null; // the next image starts a new one
+    };
+
+    /** Drops all waiting work, including the image being compressed now */
+    const cancelAll = () => {
+        queue = [];
+        if (running) stopWorker();
+        running = null;
+    };
+
+    const finish = (reply: Reply) => {
+        if (running?.job.id !== reply.id) return;
+        const { item } = running;
+        running = null;
+        if (!reply.ok && reply.fatal) stopWorker();
+        if (reply.ok) {
+            const size = reply.data.length;
+            const url = URL.createObjectURL(new Blob([reply.data], { type: "image/png" }));
+            item.result = { url, size };
+            part(item, "actions").hidden = false;
+            const saved = Math.round((1 - size / item.file.size) * 100);
+            if (reply.kept) {
+                setInfo(item, `${formatSize(size)}. Already as small as this setting can make it.`);
+            } else {
+                setInfo(
+                    item,
+                    `${formatSize(item.file.size)} → ${formatSize(size)} (${saved < 1 ? "under 1" : saved}% smaller${reply.lossless ? ", no quality loss" : ""})`,
+                    "success",
+                );
+            }
+            if (compared === item) showComparison(item);
+        } else {
+            setInfo(item, `Couldn't compress: ${reply.error}.`, "error");
+            if (compared === item) showComparison(null);
+        }
+        runNext();
+    };
+
+    const runNext = () => {
+        if (!running) {
+            running = queue.shift() ?? null;
+            if (running) {
+                const { item, job } = running;
+                setInfo(item, `${formatSize(item.file.size)}. Compressing…`);
+                if (!worker) {
+                    // Created on first use, so visitors who never add an image don't download the compressor
+                    worker = new Worker(new URL("../lib/png/worker.ts", import.meta.url), { type: "module" });
+                    worker.addEventListener("message", ({ data }: MessageEvent<Reply>) => finish(data));
+                    worker.addEventListener("error", () => {
+                        if (running) finish({ id: running.job.id, ok: false, fatal: true, error: "the compressor stopped working" });
+                    });
+                }
+                worker.postMessage(job);
+            }
+        }
+        updateStatus();
+    };
+
+    const enqueue = (item: Item) => {
+        clearResult(item);
+        setInfo(item, `${formatSize(item.file.size)}. Waiting…`);
+        queue.push({
+            item,
+            job: { id: nextId++, file: item.file, colors: Number(colors.value), dither: dither.checked },
+        });
+    };
+
+    const addFiles = (files: FileList) => {
+        for (const file of files) {
+            const row = (rowTemplate.content.cloneNode(true) as DocumentFragment).querySelector("li")!;
+            const item: Item = { file, row, originalUrl: URL.createObjectURL(file) };
+            part(item, "name").textContent = file.name;
+            part(item, "name").title = file.name;
+            part(item, "compare").addEventListener("click", () => {
+                showComparison(item);
+                compare.scrollIntoView({ behavior: "smooth", block: "nearest" });
+            });
+            part(item, "download").addEventListener("click", () => {
+                if (!item.result) return;
+                const link = document.createElement("a");
+                link.href = item.result.url;
+                link.download = `${file.name.replace(/\.png$/i, "")}-compressed.png`;
+                link.click();
+            });
+            items.push(item);
+            list.append(row);
+            enqueue(item);
+        }
+        runNext();
+    };
+
+    const compressAgain = () => {
+        dither.disabled = colors.value === "0";
+        cancelAll();
+        items.forEach(enqueue);
+        runNext();
+    };
+    colors.addEventListener("change", compressAgain);
+    dither.addEventListener("change", compressAgain);
+    dither.disabled = colors.value === "0"; // browsers can restore the last choice on reload
+
+    clearBtn.addEventListener("click", () => {
+        cancelAll();
+        for (const item of items) {
+            clearResult(item);
+            URL.revokeObjectURL(item.originalUrl);
+        }
+        items = [];
+        list.replaceChildren();
+        showComparison(null);
+        updateStatus();
+    });
+
+    slider.addEventListener("input", moveDivider);
+
+    fileInput.addEventListener("change", () => {
+        if (fileInput.files) addFiles(fileInput.files);
+        fileInput.value = ""; // lets the same file be picked again
+    });
+
+    // Dropping anywhere works, and stops the browser from navigating to a file that misses the box
+    const isFileDrag = (event: DragEvent) => event.dataTransfer?.types.includes("Files");
+    const highlight = (on: boolean) => dropZone.classList.toggle("!border-primaryColor", on);
+    document.addEventListener("dragover", (event) => {
+        if (!isFileDrag(event)) return;
+        event.preventDefault();
+        highlight(true);
+    });
+    document.addEventListener("dragleave", (event) => {
+        if (!event.relatedTarget) highlight(false);
+    });
+    document.addEventListener("drop", (event) => {
+        if (!isFileDrag(event)) return;
+        event.preventDefault();
+        highlight(false);
+        addFiles(event.dataTransfer!.files);
+    });
+</script>
