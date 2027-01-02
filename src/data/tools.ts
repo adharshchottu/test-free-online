@@ -25,6 +25,12 @@ export const tools: Tool[] = [
     category: "Design",
   },
   {
+    name: "GIF Maker",
+    href: "/gif-maker",
+    description: "Turn a video clip or photos into an animated GIF. No upload and no watermark.",
+    category: "Design",
+  },
+  {
     name: "SSE Tester",
     href: "/sse",
     description: "Connect to a server-sent events endpoint and watch messages arrive in real time.",

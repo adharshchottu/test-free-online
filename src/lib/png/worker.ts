@@ -1,6 +1,5 @@
 // Runs the Go compressor (see /png-compressor-wasm) away from the page, so the page stays responsive
-import "./wasm_exec.js";
-import wasmUrl from "./compressor.wasm?url";
+import { loadGo } from "./go";
 
 export interface Job {
     id: number;
@@ -25,17 +24,9 @@ interface GoResult {
     kept: boolean;
 }
 
-declare const Go: new () => { importObject: WebAssembly.Imports; run(instance: WebAssembly.Instance): Promise<void> };
 declare const goCompressPNG: (data: Uint8Array, colors: number, dither: boolean) => GoResult | undefined;
 
-const start = async () => {
-    const response = await fetch(wasmUrl);
-    if (!response.ok) throw new Error(`HTTP ${response.status}`);
-    const go = new Go();
-    const { instance } = await WebAssembly.instantiate(await response.arrayBuffer(), go.importObject);
-    go.run(instance); // only finishes if the program crashes
-};
-const ready = start();
+const ready = loadGo();
 ready.catch(() => {}); // reported when a job arrives
 
 const reply = (message: Reply, transfer: Transferable[] = []) => self.postMessage(message, { transfer });

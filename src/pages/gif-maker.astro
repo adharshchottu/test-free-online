@@ -1,0 +1,495 @@
+---
+import { Navbar } from "@/components/Navbar";
+import Layout from "../layouts/Layout.astro";
+import Footer from "@/components/Footer.vue";
+import { ScrollUpButton } from "@/components/ScrollUpButton";
+import "../styles/Theme.css";
+
+const buttonClass =
+    "px-3 py-2 bg-bgDark2 hover:bg-bgDark1 text-primaryText text-sm rounded-lg transition-colors border border-gray-700 hover:border-primaryColor disabled:opacity-50 disabled:pointer-events-none";
+const inputClass = "bg-bgDark2 text-primaryText text-sm rounded-lg border border-gray-700 px-2 py-2";
+const labelClass = "text-sm text-secondaryText flex items-center gap-2 [&[hidden]]:hidden";
+---
+
+<Layout
+    title="GIF Maker Online - Video or Photos to GIF, No Upload"
+    description="Turn a video clip or photos into an animated GIF online for free. Choose the part, size, speed and quality. No upload and no watermark, because it runs in your browser."
+    keywords="gif maker, video to gif, mp4 to gif, webm to gif, photos to gif, images to gif, make gif online, gif creator no watermark, animated gif maker"
+>
+    <Navbar client:load />
+    <section class="pt-16 md:pt-16 lg:pt-24">
+        <div class="w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+            <div class="mb-6">
+                <h1 class="block-big-title">GIF Maker</h1>
+                <p class="mt-3 text-secondaryText">Turn part of a video, or a set of photos, into an animated GIF.</p>
+            </div>
+
+            <label
+                id="dropZone"
+                class="flex flex-col items-center justify-center gap-2 p-8 text-center bg-bgDark2 rounded-xl border-2 border-dashed border-gray-700 hover:border-primaryColor focus-within:border-primaryColor cursor-pointer transition-colors"
+            >
+                <span class="text-primaryText font-bold">Drop a video or photos here, or click to choose</span>
+                <span class="text-sm text-secondaryText">Your files stay on your device.</span>
+                <input id="fileInput" type="file" accept="video/*,image/*" multiple class="sr-only" />
+            </label>
+
+            <p id="openStatus" class="mt-4 text-sm text-secondaryText" role="status"></p>
+
+            <div id="editor" class="mt-4" hidden>
+                <div id="videoPanel" hidden>
+                    <video id="video" controls muted playsinline class="w-full max-h-[50vh] bg-black rounded-xl main-border-gray"></video>
+                    <div class="flex flex-wrap items-center gap-4 mt-3">
+                        <label class={labelClass}>
+                            Start (seconds)
+                            <input id="start" type="number" min="0" step="0.1" class:list={[inputClass, "w-24"]} />
+                        </label>
+                        <button id="startHere" type="button" class={buttonClass}>Start at current time</button>
+                        <label class={labelClass}>
+                            End (seconds)
+                            <input id="end" type="number" min="0" step="0.1" class:list={[inputClass, "w-24"]} />
+                        </label>
+                        <button id="endHere" type="button" class={buttonClass}>End at current time</button>
+                    </div>
+                </div>
+
+                <div id="photoPanel" hidden>
+                    <ul id="photos" class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-6 gap-3"></ul>
+                    <p class="mt-3 text-sm text-secondaryText">
+                        The first photo sets the shape of the GIF. Add more photos at any time.
+                    </p>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-4 p-3 mt-4 bg-bgDark3 main-border-gray rounded-xl">
+                    <label class={labelClass}>
+                        Size
+                        <select id="size" class={inputClass} title="The longer side of the GIF">
+                            <option value="240">240 px</option>
+                            <option value="320">320 px</option>
+                            <option value="480" selected>480 px</option>
+                            <option value="640">640 px</option>
+                            <option value="800">800 px</option>
+                        </select>
+                    </label>
+                    <label id="fpsLabel" class={labelClass}>
+                        Frames per second
+                        <select id="fps" class={inputClass}>
+                            <option value="5">5</option>
+                            <option value="10" selected>10</option>
+                            <option value="15">15</option>
+                            <option value="20">20</option>
+                        </select>
+                    </label>
+                    <label id="secondsLabel" class={labelClass}>
+                        Seconds per photo
+                        <input id="seconds" type="number" min="0.1" max="10" step="0.1" value="1" class:list={[inputClass, "w-20"]} />
+                    </label>
+                    <label class={labelClass}>
+                        Quality
+                        <select id="colors" class={inputClass}>
+                            <option value="256">High</option>
+                            <option value="128" selected>Medium</option>
+                            <option value="64">Low (smaller file)</option>
+                        </select>
+                    </label>
+                    <label class={labelClass} title="Hides colour bands in gradients. Turn it off for smaller files.">
+                        <input id="dither" type="checkbox" checked class="accent-primaryColor" />
+                        Smooth gradients
+                    </label>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-3 mt-4">
+                    <button id="createBtn" type="button" class="contained-button px-4 py-2 !rounded-lg text-sm disabled:opacity-50 disabled:pointer-events-none">Create GIF</button>
+                    <button id="cancelBtn" type="button" class={buttonClass} hidden>Cancel</button>
+                    <progress id="progress" max="1" value="0" aria-label="Progress" class="grow h-2 accent-primaryColor" hidden></progress>
+                </div>
+                <p id="status" class="mt-3 text-sm text-secondaryText" role="status"></p>
+
+                <div id="result" class="mt-6" hidden>
+                    <h2 class="content-title mb-3">Your GIF</h2>
+                    <img id="resultImage" alt="Your animated GIF" class="max-w-full max-h-[70vh] rounded-xl main-border-gray" />
+                    <p id="resultInfo" class="mt-3 text-sm text-secondaryText"></p>
+                    <button id="downloadBtn" type="button" class="contained-button px-4 py-2 mt-3 !rounded-lg text-sm">Download GIF</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <template id="photoTemplate">
+        <li class="p-2 bg-bgDark3 main-border-gray rounded-xl">
+            <img alt="" class="w-full aspect-square object-contain bg-bgDark2 rounded-lg" />
+            <div class="flex justify-between gap-1 mt-2">
+                <button data-earlier type="button" aria-label="Move earlier" class={buttonClass}>←</button>
+                <button data-remove type="button" aria-label="Remove" class={buttonClass}>✕</button>
+                <button data-later type="button" aria-label="Move later" class={buttonClass}>→</button>
+            </div>
+        </li>
+    </template>
+
+    <section class="text-secondaryText leading-8 w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 mt-8 mb-16">
+        <h2 class="text-white text-2xl mb-4">About this GIF maker</h2>
+        <p>
+            Your browser reads the video or photos, and a small program written in Go turns them into a GIF using
+            WebAssembly. Nothing is uploaded, and no watermark is added. A video clip can be up to 15 seconds long, and
+            GIFs never have sound.
+        </p>
+        <h2 class="text-white text-2xl mt-8 mb-4">How do I make the GIF smaller?</h2>
+        <p>
+            Shorten the clip first, then choose a smaller size or fewer frames per second. Lower quality and turning off
+            Smooth gradients help too. Clips with a still background make much smaller GIFs than clips where the
+            camera moves.
+        </p>
+        <h2 class="text-white text-2xl mt-8 mb-4">Which videos work?</h2>
+        <p>
+            Any video your browser can play. MP4 and WebM almost always work. Some phones record in HEVC (H.265), which
+            not every browser supports. If a video won't open, try another browser.
+        </p>
+    </section>
+    <ScrollUpButton client:load />
+    <Footer client:only="vue" />
+</Layout>
+
+<script>
+    import { GifEncoder } from "@/lib/gif/encoder";
+    import { openVideo, seek } from "@/lib/gif/video";
+
+    const MAX_SECONDS = 15;
+    const MAX_PHOTOS = 100;
+
+    interface Photo {
+        file: File;
+        url: string;
+    }
+    /** Draws frame number index onto the canvas and returns how long to show it, in hundredths of a second */
+    interface Source {
+        width: number;
+        height: number;
+        frames: number;
+        draw(context: CanvasRenderingContext2D, index: number): Promise<number>;
+        close?(): void;
+    }
+
+    const byId = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
+    const dropZone = byId("dropZone");
+    const fileInput = byId<HTMLInputElement>("fileInput");
+    const openStatus = byId("openStatus");
+    const editor = byId("editor");
+    const video = byId<HTMLVideoElement>("video");
+    const start = byId<HTMLInputElement>("start");
+    const end = byId<HTMLInputElement>("end");
+    const photoList = byId<HTMLUListElement>("photos");
+    const photoTemplate = byId<HTMLTemplateElement>("photoTemplate");
+    const size = byId<HTMLSelectElement>("size");
+    const fps = byId<HTMLSelectElement>("fps");
+    const seconds = byId<HTMLInputElement>("seconds");
+    const colors = byId<HTMLSelectElement>("colors");
+    const dither = byId<HTMLInputElement>("dither");
+    const createBtn = byId<HTMLButtonElement>("createBtn");
+    const cancelBtn = byId<HTMLButtonElement>("cancelBtn");
+    const progress = byId<HTMLProgressElement>("progress");
+    const status = byId("status");
+    const result = byId("result");
+    const resultImage = byId<HTMLImageElement>("resultImage");
+
+    let clip: { name: string; url: string; duration: number } | null = null;
+    let photos: Photo[] = [];
+    let latestOpen = 0;
+    let encoder: GifEncoder | null = null;
+    let output: { url: string; name: string } | null = null;
+
+    const setMessage = (element: HTMLElement, message: string, isError = false) => {
+        element.textContent = message;
+        element.classList.toggle("text-red-400", isError);
+        element.classList.toggle("text-secondaryText", !isError);
+    };
+    const formatSize = (bytes: number) =>
+        bytes < 1024 * 1024 ? `${(bytes / 1024).toFixed(1)} KB` : `${(bytes / 1024 / 1024).toFixed(2)} MB`;
+    const roundDown = (value: number) => Math.floor(value * 10) / 10;
+
+    /* Opening files */
+
+    const showPanels = () => {
+        editor.hidden = !clip && !photos.length;
+        byId("videoPanel").hidden = !clip;
+        byId("fpsLabel").hidden = !clip;
+        byId("photoPanel").hidden = !photos.length;
+        byId("secondsLabel").hidden = !photos.length;
+    };
+
+    const clearResult = () => {
+        if (output) URL.revokeObjectURL(output.url);
+        output = null;
+        result.hidden = true;
+        resultImage.removeAttribute("src");
+        setMessage(status, "");
+    };
+
+    const closeVideo = () => {
+        if (!clip) return;
+        video.removeAttribute("src");
+        video.load();
+        URL.revokeObjectURL(clip.url);
+        clip = null;
+    };
+
+    const openClip = async (file: File) => {
+        const open = ++latestOpen;
+        setMessage(openStatus, `Opening ${file.name}…`);
+        const url = URL.createObjectURL(file);
+        try {
+            const { duration } = await openVideo(url);
+            if (open !== latestOpen) {
+                URL.revokeObjectURL(url); // something else was opened in the meantime
+                return;
+            }
+            cancel();
+            clearResult();
+            closeVideo();
+            photos.forEach((photo) => URL.revokeObjectURL(photo.url));
+            photos = [];
+            clip = { name: file.name, url, duration };
+            video.src = url;
+            start.value = "0";
+            end.value = String(duration < 5 ? Math.max(roundDown(duration), 0.1) : 5);
+            setMessage(openStatus, `${file.name}, ${duration.toFixed(1)} seconds.`);
+            showPanels();
+        } catch (error) {
+            URL.revokeObjectURL(url);
+            if (open === latestOpen) setMessage(openStatus, `Couldn't open ${file.name}. ${(error as Error).message}`, true);
+        }
+    };
+
+    const addPhotos = async (files: File[]) => {
+        const open = ++latestOpen;
+        setMessage(openStatus, "Opening photos…");
+        const added: Photo[] = [];
+        const failed: string[] = [];
+        for (const file of files.slice(0, MAX_PHOTOS)) {
+            try {
+                (await createImageBitmap(file)).close();
+                added.push({ file, url: URL.createObjectURL(file) });
+            } catch {
+                failed.push(file.name);
+            }
+        }
+        if (open !== latestOpen) {
+            added.forEach((photo) => URL.revokeObjectURL(photo.url));
+            return;
+        }
+        if (added.length) {
+            cancel();
+            clearResult();
+            closeVideo();
+            const room = MAX_PHOTOS - photos.length;
+            photos.push(...added.slice(0, room));
+            added.slice(room).forEach((photo) => URL.revokeObjectURL(photo.url));
+        }
+        const messages = [];
+        if (failed.length) messages.push(`Couldn't open ${failed.join(", ")}.`);
+        if (photos.length === MAX_PHOTOS) messages.push(`A GIF can have up to ${MAX_PHOTOS} photos.`);
+        setMessage(openStatus, messages.join(" "), failed.length > 0);
+        showPhotos();
+    };
+
+    const openFiles = (files: File[]) => {
+        if (!files.length) return;
+        const firstVideo = files.find((file) => file.type.startsWith("video/"));
+        if (firstVideo) openClip(firstVideo);
+        else addPhotos(files);
+    };
+
+    const showPhotos = () => {
+        photoList.replaceChildren(
+            ...photos.map((photo, index) => {
+                const row = (photoTemplate.content.cloneNode(true) as DocumentFragment).querySelector("li")!;
+                const image = row.querySelector("img")!;
+                image.src = photo.url;
+                image.alt = photo.file.name;
+                const button = (name: string) => row.querySelector(`[data-${name}]`) as HTMLButtonElement;
+                const move = (by: number) => {
+                    photos.splice(index, 1);
+                    photos.splice(index + by, 0, photo);
+                    showPhotos();
+                };
+                button("earlier").disabled = index === 0;
+                button("later").disabled = index === photos.length - 1;
+                button("earlier").addEventListener("click", () => move(-1));
+                button("later").addEventListener("click", () => move(1));
+                button("remove").addEventListener("click", () => {
+                    URL.revokeObjectURL(photo.url);
+                    photos.splice(index, 1);
+                    showPhotos();
+                });
+                return row;
+            }),
+        );
+        showPanels();
+    };
+
+    /* Creating the GIF */
+
+    const fit = (width: number, height: number) => {
+        const scale = Math.min(1, Number(size.value) / Math.max(width, height));
+        return { width: Math.max(1, Math.round(width * scale)), height: Math.max(1, Math.round(height * scale)) };
+    };
+
+    const videoSource = async (): Promise<Source> => {
+        const from = Number(start.value);
+        const to = Math.min(Number(end.value), clip!.duration);
+        if (!start.value || !end.value || from < 0 || to <= from) throw new Error("The end must be after the start.");
+        // Allows for rounding, such as 15.299999 - 0.3
+        if (to - from > MAX_SECONDS + 0.01) throw new Error(`Choose a clip of up to ${MAX_SECONDS} seconds.`);
+        const rate = Number(fps.value);
+        const frames = Math.max(1, Math.round((to - from) * rate));
+        // A separate copy, so the visible player isn't disturbed
+        const reader = await openVideo(clip!.url);
+        return {
+            ...fit(reader.videoWidth, reader.videoHeight),
+            frames,
+            async draw(context, index) {
+                await seek(reader, Math.min(from + index / rate, clip!.duration - 0.001));
+                context.drawImage(reader, 0, 0, context.canvas.width, context.canvas.height);
+                // GIF delays are whole hundredths, so 15 fps alternates between 6 and 7
+                return Math.round(((index + 1) * 100) / rate) - Math.round((index * 100) / rate);
+            },
+            close() {
+                reader.removeAttribute("src");
+                reader.load();
+            },
+        };
+    };
+
+    const photoSource = async (): Promise<Source> => {
+        const delay = Math.round(Number(seconds.value) * 100);
+        if (!(delay >= 10 && delay <= 1000)) throw new Error("Seconds per photo must be between 0.1 and 10.");
+        const list = [...photos];
+        const first = await createImageBitmap(list[0].file);
+        const { width, height } = fit(first.width, first.height);
+        first.close();
+        return {
+            width,
+            height,
+            frames: list.length,
+            async draw(context, index) {
+                const image = await createImageBitmap(list[index].file);
+                const scale = Math.min(width / image.width, height / image.height);
+                const w = image.width * scale;
+                const h = image.height * scale;
+                context.fillStyle = "black";
+                context.fillRect(0, 0, width, height);
+                context.drawImage(image, (width - w) / 2, (height - h) / 2, w, h);
+                image.close();
+                return delay;
+            },
+        };
+    };
+
+    const setBusy = (busy: boolean) => {
+        createBtn.disabled = busy;
+        cancelBtn.hidden = !busy;
+        progress.hidden = !busy;
+        progress.value = 0;
+    };
+
+    function cancel() {
+        encoder?.close();
+        encoder = null;
+        setBusy(false);
+    }
+
+    const create = async () => {
+        const name = `${(clip?.name ?? photos[0].file.name).replace(/\.[^.]+$/, "")}.gif`;
+        const current = new GifEncoder();
+        const cancelled = () => encoder !== current;
+        encoder = current;
+        clearResult();
+        setBusy(true);
+        setMessage(status, "Preparing…");
+        let source: Source | null = null;
+        try {
+            source = await (clip ? videoSource() : photoSource());
+            if (cancelled()) return;
+            const { width, height, frames } = source;
+            const canvas = document.createElement("canvas");
+            canvas.width = width;
+            canvas.height = height;
+            const context = canvas.getContext("2d", { willReadFrequently: true })!;
+            context.imageSmoothingQuality = "high";
+
+            await current.start({ width, height, colors: Number(colors.value), dither: dither.checked });
+            // The next frame is read while the last one is being processed
+            let processing: Promise<unknown> = Promise.resolve();
+            for (let index = 0; index < frames; index++) {
+                const delay = await source.draw(context, index);
+                await processing;
+                if (cancelled()) return;
+                processing = current.addFrame(context.getImageData(0, 0, width, height), delay);
+                processing.catch(() => {}); // handled by the await above or below
+                progress.value = index / frames;
+                setMessage(status, `Creating frame ${index + 1} of ${frames}…`);
+            }
+            await processing;
+            setMessage(status, "Saving…");
+            const data = await current.finish();
+            if (cancelled()) return;
+
+            output = { url: URL.createObjectURL(new Blob([data], { type: "image/gif" })), name };
+            resultImage.src = output.url;
+            byId("resultInfo").textContent = `${width} × ${height} px, ${formatSize(data.length)}`;
+            result.hidden = false;
+            setMessage(status, "");
+            result.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        } catch (error) {
+            if (!cancelled()) setMessage(status, (error as Error).message, true);
+        } finally {
+            source?.close?.();
+            current.close();
+            if (!cancelled()) {
+                encoder = null;
+                setBusy(false);
+            }
+        }
+    };
+
+    createBtn.addEventListener("click", create);
+    cancelBtn.addEventListener("click", () => {
+        cancel();
+        setMessage(status, "Cancelled.");
+    });
+    byId("startHere").addEventListener("click", () => {
+        start.value = String(roundDown(video.currentTime));
+        if (Number(end.value) <= Number(start.value)) {
+            end.value = String(roundDown(Math.min(video.currentTime + 5, clip!.duration)));
+        }
+    });
+    byId("endHere").addEventListener("click", () => (end.value = String(roundDown(video.currentTime))));
+    byId("downloadBtn").addEventListener("click", () => {
+        if (!output) return;
+        const link = document.createElement("a");
+        link.href = output.url;
+        link.download = output.name;
+        link.click();
+    });
+
+    fileInput.addEventListener("change", () => {
+        openFiles([...(fileInput.files ?? [])]);
+        fileInput.value = ""; // lets the same file be picked again
+    });
+
+    // Dropping anywhere works, and stops the browser from navigating to a file that misses the box
+    const isFileDrag = (event: DragEvent) => event.dataTransfer?.types.includes("Files");
+    const highlight = (on: boolean) => dropZone.classList.toggle("!border-primaryColor", on);
+    document.addEventListener("dragover", (event) => {
+        if (!isFileDrag(event)) return;
+        event.preventDefault();
+        highlight(true);
+    });
+    document.addEventListener("dragleave", (event) => {
+        if (!event.relatedTarget) highlight(false);
+    });
+    document.addEventListener("drop", (event) => {
+        if (!isFileDrag(event)) return;
+        event.preventDefault();
+        highlight(false);
+        openFiles([...event.dataTransfer!.files]);
+    });
+</script>
