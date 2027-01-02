@@ -1,0 +1,209 @@
+---
+import { Image } from "astro:assets";
+import { Navbar } from "../../components/Navbar";
+import { ScrollUpButton } from "../../components/ScrollUpButton";
+import Layout from "../../layouts/Layout.astro";
+import Footer from "@/components/Footer.vue";
+import pngCompressorBannerImage from "../../assets/images/blog/png-compressor.png";
+---
+
+<Layout
+  title="How to Compress PNG Images Online"
+  ogImage="blog/png-compressor.png"
+  description="Learn why PNG files get so large and how to make them smaller online while keeping transparency. Compare lossy and lossless compression, with no upload and no software to install."
+  keywords="compress png online, png compressor, reduce png file size, lossless png compression, shrink png, optimize png for web, transparent png compressor, png vs jpg vs webp"
+  author="Typinks Tools"
+  publishedDate="2027-01-02"
+  modifiedDate="2027-01-02"
+  articleSchema={true}
+>
+  <Navbar client:load />
+  <div class="flex justify-center bg-bgDark2 relative pt-2">
+    <div class="px-2 sm:px-4">
+      <article
+        class="p-8 text-center rounded-3xl w-full lg:w-[1200px] 2xl:w-[1400px] mb-24 mt-16 sm:mt-24"
+      >
+        <header class="mb-12">
+          <div class="text-sm text-secondaryText my-4">2 January 2027</div>
+          <h1
+            class="text-4xl sm:text-6xl lg:text-7xl xl:text-8xl font-bold tracking-tight leading-none pb-3 mb-3 bg-gradient-to-r from-white via-green-200 to-green-400 bg-clip-text text-transparent"
+          >
+            PNG Compressor
+          </h1>
+          <h2 class="text-2xl text-gray-300">
+            Smaller images with the transparency kept, and nothing uploaded
+          </h2>
+        </header>
+
+        <Image
+          src={pngCompressorBannerImage}
+          alt="PNG Compressor - make PNG images smaller online in your browser"
+          class="rounded-xl mb-8 md:w-2/4 mx-auto mt-8"
+        />
+
+        <section
+          class="text-secondaryText !leading-8 sm:!leading-10 sm:text-xl text-left sm:text-justify mx-auto w-full md:w-10/12 lg:w-2/3 mt-16"
+        >
+          <a
+            href="https://tools.typinks.com/png-compressor/"
+            target="_blank"
+            class="text-green-400 font-bold">The PNG Compressor</a
+          > makes PNG images smaller right in your browser. Smaller images load
+          faster on websites, fit under upload limits and take up less space.
+          You can add several at once, compare each one with the original, and
+          download the results. Your images never leave your device.
+
+          <h2 class="text-white text-2xl my-4">Why Are PNG Files So Large?</h2>
+          <p>
+            PNG keeps every pixel exactly as it was. That makes it great for
+            logos, screenshots and images with transparency, but it also means
+            detailed pictures take a lot of space. Most PNGs can store more than
+            16 million colours, even when the picture would look the same with a
+            few hundred.
+          </p>
+
+          <h2 class="text-white text-2xl my-4">How PNG Compression Works</h2>
+          <ul class="list-disc list-inside space-y-2 my-4">
+            <li>
+              <strong>Lossy (fewer colours):</strong> The tool finds up to 256
+              colours that suit the image best and uses only those. This gives
+              the biggest savings, usually with little visible change
+            </li>
+            <li>
+              <strong>Lossless:</strong> The same pixels are packed more
+              efficiently. Nothing changes in the picture, but the savings are
+              smaller
+            </li>
+          </ul>
+          <p>
+            As an example, a 445 KB image from this site came down to 143 KB on
+            High and 373 KB on Lossless. Your results will depend on the image.
+          </p>
+
+          <h2 class="text-white text-2xl my-4">How to Compress a PNG</h2>
+
+          <h4 class="text-white text-xl my-3">Step 1: Add Your Images</h4>
+          <p>
+            Drop one or more PNG files onto the page, or click the box to choose
+            them. Compression starts by itself.
+          </p>
+
+          <h4 class="text-white text-xl my-3">Step 2: Choose the Quality</h4>
+          <p>
+            High is the best place to start. Changing the quality compresses
+            every image in the list again, so you can try each level.
+          </p>
+
+          <h4 class="text-white text-xl my-3">Step 3: Compare</h4>
+          <p>
+            Click "Compare" and move the slider between the original and the
+            compressed image. Look closely at gradients, shadows and faces,
+            where changes show first.
+          </p>
+
+          <h4 class="text-white text-xl my-3">Step 4: Download</h4>
+          <p>
+            Click "Download" next to an image. The new file has "-compressed"
+            added to its name, so it won't replace your original.
+          </p>
+
+          <h2 class="text-white text-2xl my-4">Which Quality Should You Choose?</h2>
+          <ul class="list-disc list-inside space-y-2 my-4">
+            <li>
+              <strong>High (256 colours):</strong> Suits almost everything,
+              including detailed artwork
+            </li>
+            <li>
+              <strong>Medium (128) and Low (64):</strong> Good for logos, icons,
+              charts and screenshots
+            </li>
+            <li>
+              <strong>Lowest (32):</strong> The smallest files, best for simple
+              graphics with flat colours
+            </li>
+            <li>
+              <strong>Lossless:</strong> For master copies, or when every pixel
+              must stay the same
+            </li>
+          </ul>
+
+          <h2 class="text-white text-2xl my-4">What Does "Smooth Gradients" Do?</h2>
+          <p>
+            With fewer colours, a soft gradient can turn into visible stripes.
+            "Smooth gradients" hides them by mixing neighbouring pixels, a
+            technique called dithering. Leave it on for photos and shadows. Turn
+            it off for flat graphics, where it only makes the file larger.
+          </p>
+
+          <h2 class="text-white text-2xl my-4">PNG, JPG or WebP?</h2>
+          <ul class="list-disc list-inside space-y-2 my-4">
+            <li>
+              <strong>PNG:</strong> Logos, icons, screenshots, and anything with
+              sharp text or transparency
+            </li>
+            <li>
+              <strong>JPG:</strong> Photos without transparency. They are
+              usually much smaller than a PNG
+            </li>
+            <li>
+              <strong>WebP:</strong> Often the smallest choice for websites, and
+              it supports transparency. Some older programs can't open it
+            </li>
+          </ul>
+
+          <h2 class="text-white text-2xl my-4">Good to Know</h2>
+          <ul class="list-disc list-inside space-y-2 my-4">
+            <li>
+              Transparency and colour profiles are kept
+            </li>
+            <li>
+              Hidden details such as comments, dates and location are removed
+              from every image that gets smaller
+            </li>
+            <li>
+              If an image can't be made smaller, you get the original back
+              unchanged
+            </li>
+            <li>
+              Images can be up to 50 megapixels. Animated PNGs aren't supported
+            </li>
+          </ul>
+
+          <h2 class="text-white text-2xl my-4">Private by Design</h2>
+          <p>
+            Many online compressors send your images to a server. This one is a
+            small program written in Go that your browser downloads and runs
+            using WebAssembly. Your images are read, compressed and saved on
+            your own device.
+          </p>
+
+          <h2 class="text-white text-2xl my-4">Conclusion</h2>
+          <p>
+            Compressing PNGs is one of the easiest ways to speed up a website or
+            get under an upload limit. Try it at{" "}
+            <a
+              href="https://tools.typinks.com/png-compressor/"
+              target="_blank"
+              class="text-green-400 font-bold"
+              >tools.typinks.com/png-compressor</a
+            >.
+          </p>
+
+          <div class="mt-12 p-6 bg-bgDark3 rounded-xl border border-gray-700">
+            <h4 class="text-white text-xl mb-4">Got PNGs That Are Too Big?</h4>
+            <p class="mb-4">Shrink them in your browser, with no upload and no signup.</p>
+            <a
+              href="https://tools.typinks.com/png-compressor/"
+              target="_blank"
+              class="inline-block px-6 py-3 bg-gradient-to-r from-green-700 to-emerald-700 text-white font-semibold rounded-lg hover:from-green-800 hover:to-emerald-800 transition-all"
+            >
+              Launch PNG Compressor
+            </a>
+          </div>
+        </section>
+      </article>
+    </div>
+  </div>
+  <ScrollUpButton client:load />
+  <Footer client:only="vue" />
+</Layout>

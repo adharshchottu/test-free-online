@@ -17,6 +17,7 @@ export const blogTranslations: Record<string, string> = {
   "how-to-generate-uuid-and-hash-online": "comment-generer-uuid-et-hash-en-ligne",
   "how-to-convert-unix-timestamp-online": "comment-convertir-timestamp-unix-en-ligne",
   "how-to-edit-mp3-tags-online": "comment-modifier-tags-mp3-en-ligne",
+  "how-to-compress-png-online": "comment-compresser-png-en-ligne",
 };
 
 export const getBlogAlternates = (pathname: string) => {

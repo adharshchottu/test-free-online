@@ -49,12 +49,27 @@ import cronExplainer from "../assets/images/thumbnail/cron-explainer.png";
 import uuidHashGenerator from "../assets/images/thumbnail/uuid-hash-generator.png";
 import timestampConverter from "../assets/images/thumbnail/timestamp-converter.png";
 import mp3TagEditor from "../assets/images/thumbnail/mp3-tag-editor.png";
+import pngCompressor from "../assets/images/thumbnail/png-compressor.png";
 
 export default {
     name: "Blog",
     data() {
         return {
             blogData: [
+                {
+                    title: "How to Compress PNG Images Online",
+                    subtitle:
+                        "Why PNG files get so large, lossy vs lossless compression, and how to shrink images without uploading them.",
+                    image: pngCompressor,
+                    link: 'how-to-compress-png-online'
+                },
+                {
+                    title: "Comment compresser des images PNG en ligne",
+                    subtitle:
+                        "Pourquoi les PNG sont si lourds, la compression avec ou sans perte, et comment alléger des images sans les envoyer en ligne.",
+                    image: pngCompressor,
+                    link: 'comment-compresser-png-en-ligne'
+                },
                 {
                     title: "How to Edit MP3 Tags and Cover Art Online",
                     subtitle:

@@ -1,0 +1,217 @@
+---
+import { Image } from "astro:assets";
+import { Navbar } from "../../components/Navbar";
+import { ScrollUpButton } from "../../components/ScrollUpButton";
+import Layout from "../../layouts/Layout.astro";
+import Footer from "@/components/Footer.vue";
+import pngCompressorBannerImage from "../../assets/images/blog/png-compressor.png";
+---
+
+<Layout
+  title="Comment compresser des images PNG en ligne"
+  ogImage="blog/png-compressor.png"
+  description="Découvrez pourquoi les fichiers PNG sont si lourds et comment les alléger en ligne en gardant la transparence. Compression avec ou sans perte, sans envoi de fichier et sans logiciel."
+  lang="fr"
+  keywords="compresser png en ligne, compresseur png, réduire taille png, compression png sans perte, alléger image png, optimiser png pour le web, png transparent, png jpg ou webp"
+  author="Typinks Tools"
+  publishedDate="2027-01-02"
+  modifiedDate="2027-01-02"
+  articleSchema={true}
+>
+  <Navbar client:load />
+  <div class="flex justify-center bg-bgDark2 relative pt-2">
+    <div class="px-2 sm:px-4">
+      <article
+        class="p-8 text-center rounded-3xl w-full lg:w-[1200px] 2xl:w-[1400px] mb-24 mt-16 sm:mt-24"
+      >
+        <header class="mb-12">
+          <div class="text-sm text-secondaryText my-4">2 janvier 2027</div>
+          <h1
+            class="text-4xl sm:text-6xl lg:text-7xl xl:text-8xl font-bold tracking-tight leading-none pb-3 mb-3 bg-gradient-to-r from-white via-green-200 to-green-400 bg-clip-text text-transparent"
+          >
+            Compresseur de PNG
+          </h1>
+          <h2 class="text-2xl text-gray-300">
+            Des images plus légères, avec leur transparence, sans rien envoyer en ligne
+          </h2>
+        </header>
+
+        <Image
+          src={pngCompressorBannerImage}
+          alt="Compresseur de PNG - alléger des images PNG en ligne dans votre navigateur"
+          class="rounded-xl mb-8 md:w-2/4 mx-auto mt-8"
+        />
+
+        <section
+          class="text-secondaryText !leading-8 sm:!leading-10 sm:text-xl text-left sm:text-justify mx-auto w-full md:w-10/12 lg:w-2/3 mt-16"
+        >
+          <a
+            href="https://tools.typinks.com/png-compressor/"
+            target="_blank"
+            class="text-green-400 font-bold">Le Compresseur de PNG</a
+          > allège vos images PNG directement dans votre navigateur. Des images
+          plus légères se chargent plus vite sur un site, respectent les limites
+          d'envoi et prennent moins de place. Vous pouvez en ajouter plusieurs à
+          la fois, comparer chacune avec l'original et télécharger les
+          résultats. Vos images ne quittent jamais votre appareil.
+
+          <h2 class="text-white text-2xl my-4">Pourquoi les fichiers PNG sont-ils si lourds ?</h2>
+          <p>
+            Le format PNG conserve chaque pixel à l'identique. C'est idéal pour
+            les logos, les captures d'écran et les images transparentes, mais
+            les images détaillées prennent beaucoup de place. La plupart des PNG
+            peuvent contenir plus de 16 millions de couleurs, même quand
+            quelques centaines suffiraient pour un rendu identique à l'œil.
+          </p>
+
+          <h2 class="text-white text-2xl my-4">Comment fonctionne la compression PNG</h2>
+          <ul class="list-disc list-inside space-y-2 my-4">
+            <li>
+              <strong>Avec perte (moins de couleurs) :</strong> L'outil cherche
+              jusqu'à 256 couleurs adaptées à l'image et n'utilise que
+              celles-ci. C'est ce qui réduit le plus la taille, en général avec
+              peu de différence visible
+            </li>
+            <li>
+              <strong>Sans perte :</strong> Les mêmes pixels sont rangés plus
+              efficacement. L'image ne change pas du tout, mais le gain est plus
+              faible
+            </li>
+          </ul>
+          <p>
+            Par exemple, une image de 445 Ko de ce site est passée à 143 Ko en
+            qualité High et à 373 Ko en mode Lossless. Le résultat dépend de
+            chaque image.
+          </p>
+
+          <h2 class="text-white text-2xl my-4">Comment compresser un PNG</h2>
+
+          <h4 class="text-white text-xl my-3">Étape 1 : Ajoutez vos images</h4>
+          <p>
+            Déposez un ou plusieurs fichiers PNG sur la page, ou cliquez sur le
+            cadre pour les choisir. La compression démarre toute seule.
+          </p>
+
+          <h4 class="text-white text-xl my-3">Étape 2 : Choisissez la qualité</h4>
+          <p>
+            Commencez par High. Changer la qualité compresse à nouveau toutes
+            les images de la liste : vous pouvez donc essayer chaque niveau.
+          </p>
+
+          <h4 class="text-white text-xl my-3">Étape 3 : Comparez</h4>
+          <p>
+            Cliquez sur « Compare » et déplacez le curseur entre l'image
+            d'origine et l'image compressée. Regardez de près les dégradés, les
+            ombres et les visages, où les différences apparaissent en premier.
+          </p>
+
+          <h4 class="text-white text-xl my-3">Étape 4 : Téléchargez</h4>
+          <p>
+            Cliquez sur « Download » à côté d'une image. Le nom du nouveau
+            fichier se termine par « -compressed » : il ne remplace donc pas
+            l'original.
+          </p>
+
+          <h2 class="text-white text-2xl my-4">Quelle qualité choisir ?</h2>
+          <ul class="list-disc list-inside space-y-2 my-4">
+            <li>
+              <strong>High (256 couleurs) :</strong> Convient à presque tout, y
+              compris aux illustrations détaillées
+            </li>
+            <li>
+              <strong>Medium (128) et Low (64) :</strong> Adaptés aux logos,
+              icônes, graphiques et captures d'écran
+            </li>
+            <li>
+              <strong>Lowest (32) :</strong> Les fichiers les plus légers, pour
+              les visuels simples aux couleurs unies
+            </li>
+            <li>
+              <strong>Lossless (sans perte) :</strong> Pour les originaux à
+              archiver, ou quand chaque pixel doit rester identique
+            </li>
+          </ul>
+
+          <h2 class="text-white text-2xl my-4">À quoi sert « Smooth gradients » ?</h2>
+          <p>
+            Avec moins de couleurs, un dégradé doux peut se transformer en
+            bandes visibles. « Smooth gradients » les masque en mélangeant les
+            pixels voisins : c'est le tramage. Gardez cette option pour les
+            photos et les ombres. Désactivez-la pour les visuels aux couleurs
+            unies, où elle ne fait qu'alourdir le fichier.
+          </p>
+
+          <h2 class="text-white text-2xl my-4">PNG, JPG ou WebP ?</h2>
+          <ul class="list-disc list-inside space-y-2 my-4">
+            <li>
+              <strong>PNG :</strong> Logos, icônes, captures d'écran, et tout ce
+              qui contient du texte net ou de la transparence
+            </li>
+            <li>
+              <strong>JPG :</strong> Photos sans transparence. Elles sont en
+              général bien plus légères qu'en PNG
+            </li>
+            <li>
+              <strong>WebP :</strong> Souvent le choix le plus léger pour le
+              web, avec prise en charge de la transparence. Certains anciens
+              logiciels ne l'ouvrent pas
+            </li>
+          </ul>
+
+          <h2 class="text-white text-2xl my-4">Bon à savoir</h2>
+          <ul class="list-disc list-inside space-y-2 my-4">
+            <li>
+              La transparence et les profils de couleur sont conservés
+            </li>
+            <li>
+              Les informations cachées, comme les commentaires, les dates et la
+              localisation, sont supprimées de chaque image allégée
+            </li>
+            <li>
+              Si une image ne peut pas être allégée, vous récupérez l'original
+              sans modification
+            </li>
+            <li>
+              Les images peuvent atteindre 50 mégapixels. Les PNG animés ne sont
+              pas pris en charge
+            </li>
+          </ul>
+
+          <h2 class="text-white text-2xl my-4">Une conception respectueuse de la vie privée</h2>
+          <p>
+            De nombreux compresseurs en ligne envoient vos images sur un
+            serveur. Celui-ci est un petit programme écrit en Go, que votre
+            navigateur télécharge et exécute grâce à WebAssembly. Vos images
+            sont lues, compressées et enregistrées sur votre propre appareil.
+          </p>
+
+          <h2 class="text-white text-2xl my-4">Conclusion</h2>
+          <p>
+            Compresser ses PNG est l'un des moyens les plus simples d'accélérer
+            un site ou de respecter une limite d'envoi. Essayez-le sur{" "}
+            <a
+              href="https://tools.typinks.com/png-compressor/"
+              target="_blank"
+              class="text-green-400 font-bold"
+              >tools.typinks.com/png-compressor</a
+            >.
+          </p>
+
+          <div class="mt-12 p-6 bg-bgDark3 rounded-xl border border-gray-700">
+            <h4 class="text-white text-xl mb-4">Des PNG trop lourds ?</h4>
+            <p class="mb-4">Allégez-les dans votre navigateur, sans envoi et sans inscription.</p>
+            <a
+              href="https://tools.typinks.com/png-compressor/"
+              target="_blank"
+              class="inline-block px-6 py-3 bg-gradient-to-r from-green-700 to-emerald-700 text-white font-semibold rounded-lg hover:from-green-800 hover:to-emerald-800 transition-all"
+            >
+              Lancer le compresseur de PNG
+            </a>
+          </div>
+        </section>
+      </article>
+    </div>
+  </div>
+  <ScrollUpButton client:load />
+  <Footer client:only="vue" />
+</Layout>
