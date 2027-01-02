@@ -89,6 +89,9 @@ var allowedURLs = []string{
 	"https://tools.typinks.com/png-compressor",
 	"https://tools.typinks.com/blog/how-to-compress-png-online",
 	"https://tools.typinks.com/blog/comment-compresser-png-en-ligne",
+	"https://tools.typinks.com/gif-maker",
+	"https://tools.typinks.com/blog/how-to-make-a-gif-online",
+	"https://tools.typinks.com/blog/comment-creer-un-gif-en-ligne",
 }
 
 var allowedUsers = []string{
